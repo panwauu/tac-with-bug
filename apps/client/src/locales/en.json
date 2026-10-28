@@ -967,6 +967,11 @@
       "acceptRequest": "Accept request"
     }
   },
+  "Ignore": {
+    "hide": "Hide",
+    "show": "Show again",
+    "explanation": "You no longer see messages of this player, and they can no longer start a chat with you or send you a friend request."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Something went wrong",

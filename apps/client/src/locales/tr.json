@@ -967,6 +967,11 @@
       "acceptRequest": "İsteği kabul et"
     }
   },
+  "Ignore": {
+    "hide": "Gizle",
+    "show": "Tekrar göster",
+    "explanation": "Bu oyuncunun mesajlarını artık görmezsin; o da seninle sohbet başlatamaz ve sana arkadaşlık isteği gönderemez."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Bir şeyler ters gitti",

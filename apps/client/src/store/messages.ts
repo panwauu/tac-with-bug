@@ -28,6 +28,9 @@ export const useMessagesStore = defineStore('messages', {
     rematchChannel: null as null | string,
     // Whether the server accepts messages in the currently selected channel, see 'channel:load'
     mayWriteInSelectedChannel: true,
+    // Users whose messages I do not want to see (ignore.ts on the server). The channels go to everybody at once,
+    // so the client hides their messages itself.
+    ignoredUsers: [] as string[],
   }),
   getters: {
     getRecentChats: (state) => {
@@ -154,7 +157,7 @@ export const useMessagesStore = defineStore('messages', {
     },
     getDateGroupedChatMessages: (state) => {
       const messages: { date: string; messages: ChatMessage[] }[] = []
-      for (const m of state.chatMessages) {
+      for (const m of state.chatMessages.filter((message) => message.sender == null || !state.ignoredUsers.includes(message.sender))) {
         if (messages.length === 0 || new Date(messages[messages.length - 1].date).toDateString() !== new Date(m.created).toDateString()) {
           messages.push({ date: m.created, messages: [m] })
         } else {
@@ -172,6 +175,9 @@ export const useMessagesStore = defineStore('messages', {
             return
           }
           this.handleOverviewUpdate(data.data)
+        })
+        this.$state.socket.emitWithAck(20000, 'ignore:list').then((data) => {
+          if (data.data != null) this.ignoredUsers = data.data
         })
       }
       this.$state.socket.on('chat:overview:update', (chats) => {
@@ -264,7 +270,9 @@ export const useMessagesStore = defineStore('messages', {
         router.currentRoute.value.query.gameID != null &&
         channel === `g-${router.currentRoute.value.query.gameID}`
       const toCurrentOpenChannel = this.selectedChat.type === 'channel' && channel === this.selectedChat.id && chatStore.displayChat
-      if (channelObj != null && updateFromServer && messages[messages.length - 1].sender !== username.value && !isEmojiInGame && !toCurrentOpenChannel) {
+      const sender = messages[messages.length - 1]?.sender
+      const fromIgnored = sender != null && this.ignoredUsers.includes(sender)
+      if (channelObj != null && updateFromServer && sender !== username.value && !isEmojiInGame && !toCurrentOpenChannel && !fromIgnored) {
         channelObj.missedMessages += 1
       }
 
@@ -294,6 +302,12 @@ export const useMessagesStore = defineStore('messages', {
       if (chatStore.responsiveMode) {
         chatStore.closeChatMenu()
       }
+    },
+    /** Hides a user (ignore = true) or shows him again. */
+    async setIgnored(user: string, ignore: boolean) {
+      const res = await this.$state.socket.emitWithAck(5000, 'ignore:set', { username: user, ignore })
+      if (res.data != null) this.ignoredUsers = res.data
+      return res.status === 200
     },
     async markAsRead() {
       if (this.selectedChat.type === 'chat') {

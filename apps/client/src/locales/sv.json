@@ -967,6 +967,11 @@
       "acceptRequest": "Acceptera förfrågan"
     }
   },
+  "Ignore": {
+    "hide": "Dölj",
+    "show": "Visa igen",
+    "explanation": "Du ser inte längre meddelanden från den här spelaren, och hen kan inte starta en chatt med dig eller skicka en vänförfrågan."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Något gick fel",

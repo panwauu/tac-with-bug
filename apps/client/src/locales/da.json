@@ -967,6 +967,11 @@
       "acceptRequest": "Acceptér anmodning"
     }
   },
+  "Ignore": {
+    "hide": "Skjul",
+    "show": "Vis igen",
+    "explanation": "Du ser ikke længere beskeder fra denne spiller, og vedkommende kan ikke starte en chat med dig eller sende dig en venneanmodning."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Noget gik galt",

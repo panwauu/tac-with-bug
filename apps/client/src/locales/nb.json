@@ -967,6 +967,11 @@
       "acceptRequest": "Godta forespørsel"
     }
   },
+  "Ignore": {
+    "hide": "Skjul",
+    "show": "Vis igjen",
+    "explanation": "Du ser ikke lenger meldinger fra denne spilleren, og hen kan ikke starte en chat med deg eller sende deg en venneforespørsel."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Noe gikk galt",

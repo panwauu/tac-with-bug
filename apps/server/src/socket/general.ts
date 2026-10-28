@@ -15,6 +15,7 @@ import { registerTournamentPrivateHandler } from './tournamentPrivate'
 import { registerChannelHandlers } from './channel'
 import { registerOfflineResultHandlers } from './offlineResults'
 import { registerModerationHandlers, sendModerationStatus } from './moderation'
+import { registerIgnoreHandlers } from './ignore'
 
 export let nspGeneral: GeneralNamespace
 
@@ -42,6 +43,7 @@ export function registerSocketNspGeneral(nsp: GeneralNamespace, pgPool: pg.Pool)
     registerChannelHandlers(pgPool, socket)
     registerOfflineResultHandlers(pgPool, socket)
     registerModerationHandlers(pgPool, socket)
+    registerIgnoreHandlers(pgPool, socket)
 
     await initializeSocket(pgPool, socket)
   })

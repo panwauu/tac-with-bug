@@ -4,6 +4,7 @@ import type { GeneralSocketS } from '../sharedTypes/GeneralNamespaceDefinition'
 import { getSocketByUserID } from './general'
 import { addUserToChat, changeGroupName, createChat, getUsersInChat, insertChatMessage, leaveChat, loadChat, loadChatOverview, markChatAsRead } from '../services/chat'
 import Joi from 'joi'
+import { isIgnoredByAny } from '../services/ignore'
 
 export function initializeChat(pgPool: pg.Pool, socket: GeneralSocketS) {
   if (socket.data.userID != null) {
@@ -22,6 +23,7 @@ export function registerChatHandlers(pgPool: pg.Pool, socket: GeneralSocketS) {
     if (error != null) return cb({ status: 500, error })
 
     if (socket.data.blockedByModeration) return cb({ status: 400, error: 'BlockedByModeration' })
+    if (await isIgnoredByAny(pgPool, data.userids, socket.data.userID)) return cb({ status: 400, error: 'IGNORED' })
 
     const res = await createChat(pgPool, data.userids.concat(socket.data.userID), data.title)
     if (res.isErr()) {
@@ -42,6 +44,7 @@ export function registerChatHandlers(pgPool: pg.Pool, socket: GeneralSocketS) {
     if (error != null) return cb({ status: 500, error })
 
     if (socket.data.blockedByModeration) return cb({ status: 400, error: 'BlockedByModeration' })
+    if (await isIgnoredByAny(pgPool, [data.userid], socket.data.userID)) return cb({ status: 400, error: 'IGNORED' })
 
     const res = await addUserToChat(pgPool, data.userid, data.chatid)
     if (res.isErr()) {
