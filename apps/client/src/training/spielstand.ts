@@ -138,9 +138,11 @@ export function baueSpiel(u: Uebung, phase: 'start' | 'm03' = 'start'): Game {
     g.cards.deck = Array.from({ length: 104 - 4 * u.karten.length }, () => '2')
   }
   // Quiz „Wer fängt an?": Rundenbeginn, alle haben volle Hände, Grün hat
-  // gegeben (Stapel bei Grün), Rot ist am Zug (oberste Karte steht schräg).
+  // gegeben, Rot ist am Zug (oberste Karte steht schräg). Den Reststapel legt
+  // der Geber zu seinem linken Nachbarn, dem Startspieler (TACtik S. 6), und
+  // dort zeigt ihn auch das Spiel (deckInfo[0] = dealingPlayer = wer beginnt).
   if (u.id === 's_g12c') {
-    g.cards.dealingPlayer = 2
+    g.cards.dealingPlayer = 3
     g.cards.deck = Array.from({ length: 104 - 4 * u.karten.length }, () => '2')
     g.activePlayer = 3
   }
