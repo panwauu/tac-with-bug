@@ -785,7 +785,11 @@
       "add": "Ajouter un émoji",
       "remove": "Retirer",
       "moveLeft": "Déplacer à gauche",
-      "reset": "Rétablir par défaut"
+      "reset": "Rétablir par défaut",
+      "edit": "Modifier la sélection",
+      "limit": "En partie, les {n} premiers emojis de ta liste apparaissent.",
+      "overLimit": "N'apparaît pas en partie, avance-le avec la flèche",
+      "full": "La barre est pleine. Retire un emoji pour en ajouter un nouveau."
     }
   },
   "Profile": {

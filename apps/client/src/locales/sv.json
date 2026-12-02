@@ -785,7 +785,11 @@
       "add": "Lägg till emoji",
       "remove": "Ta bort",
       "moveLeft": "Flytta åt vänster",
-      "reset": "Återställ standard"
+      "reset": "Återställ standard",
+      "edit": "Ändra urval",
+      "limit": "I en match visas de första {n} emojierna i din lista.",
+      "overLimit": "Visas inte i matchen, flytta fram den med pilen",
+      "full": "Raden är full. Ta bort en emoji för att lägga till en ny."
     }
   },
   "Profile": {
