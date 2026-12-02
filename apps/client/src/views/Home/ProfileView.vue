@@ -29,8 +29,9 @@
         <p class="registered">{{ t('Profile.registeredOn') }} {{ new Date(playerStats?.registered ?? 0).toLocaleDateString() }}</p>
         <BlockedByModerationMessage
           v-if="playerStats?.blockedByModerationUntil != null"
-          :blocked-by-moderation-until="playerStats.blockedByModerationUntil"
+          :blocked-by-moderation-until="playerStats.blockedFromPlayingUntil ?? playerStats.blockedByModerationUntil"
           :second-person="true"
+          :play-blocked="playerStats.blockedFromPlayingUntil != null"
         />
         <FriendButton
           v-if="isLoggedIn"

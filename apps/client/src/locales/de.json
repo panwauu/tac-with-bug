@@ -1083,7 +1083,15 @@
       "kanal": "Öffentlicher Chat „{name}“",
       "privat": "Privater Chat: {leute}",
       "gruppe": "Gruppenchat „{name}“: {leute}"
-    }
+    },
+    "you-are-play-blocked-message": "Du wurdest von der Moderation bis zum {0} gesperrt, auch vom Spielen.",
+    "you-are-play-blocked-explanation": "Du wurdest von einem Moderator wegen anstößigen Verhaltens gesperrt. Bis dahin kannst du keine Partien starten oder beitreten, keine Plätze übernehmen und nicht schreiben. Laufende Partien hat ein Bot übernommen.",
+    "he-is-play-blocked-message": "Dieser Spieler wurde von der Moderation bis zum {0} gesperrt, auch vom Spielen.",
+    "play-blocked-summary": "Du bist vom Spielen gesperrt",
+    "auchSpielen": "Auch vom Spielen sperren (laufende Partien übernimmt ein Bot)",
+    "spielenGesperrt": "auch vom Spielen",
+    "reason": "Grund: {0}",
+    "grundSichtbar": "Der gesperrte Spieler sieht den Grund. Schreib ihn so, dass er ihn lesen darf."
   },
   "PlayerSearch": {
     "noResults": "Keine Spieler gefunden"

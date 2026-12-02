@@ -85,6 +85,10 @@ async function createRematch() {
   let summary = t('Game.Rematch.errorGeneralSummary')
   let detail = t('Game.Rematch.errorGeneralDetail')
   switch (res.error) {
+    case 'BlockedFromPlaying':
+      summary = t('Moderation.play-blocked-summary')
+      detail = t('Moderation.you-are-play-blocked-explanation')
+      break
     case 'PLAYER_ALREADY_IN_WAITING_GAME':
       summary = t('Game.Rematch.errorAlreadyInWaitingSummary')
       detail = t('Game.Rematch.errorAlreadyInWaitingDetail')

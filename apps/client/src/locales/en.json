@@ -1083,7 +1083,15 @@
       "kanal": "Public chat “{name}”",
       "privat": "Private chat: {leute}",
       "gruppe": "Group chat “{name}”: {leute}"
-    }
+    },
+    "you-are-play-blocked-message": "The moderators have blocked you until {0}, including from playing.",
+    "you-are-play-blocked-explanation": "A moderator blocked you because of offensive behaviour. Until then you can't start or join games, take over seats or write messages. A bot took over your running games.",
+    "he-is-play-blocked-message": "The moderators have blocked this player until {0}, including from playing.",
+    "play-blocked-summary": "You are blocked from playing",
+    "auchSpielen": "Also block from playing (a bot takes over running games)",
+    "spielenGesperrt": "also from playing",
+    "reason": "Reason: {0}",
+    "grundSichtbar": "The blocked player sees the reason. Write it so he may read it."
   },
   "PlayerSearch": {
     "noResults": "No players found"

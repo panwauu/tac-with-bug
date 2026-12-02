@@ -30,6 +30,12 @@
         <div>
           <strong>{{ t('Moderation.gesperrtBis', { datum: new Date(aktiveSperre.blockedUntil).toLocaleString() }) }}</strong>
           <div
+            v-if="aktiveSperre.playBlocked"
+            class="leise"
+          >
+            {{ t('Moderation.spielenGesperrt') }}
+          </div>
+          <div
             v-if="aktiveSperre.reason != null && aktiveSperre.reason !== ''"
             class="leise"
           >
@@ -73,6 +79,7 @@
             <template v-if="e.art === 'sperre'">
               <div>
                 <strong>{{ t('Moderation.sperre') }}</strong>
+                <template v-if="e.sperre.playBlocked">· {{ t('Moderation.spielenGesperrt') }}</template>
                 <span class="leise">
                   · {{ t('Moderation.bis', { datum: new Date(e.sperre.blockedUntil).toLocaleDateString() }) }} ·
                   {{ e.sperre.moderator ?? t('Moderation.geloeschterNutzer') }}
@@ -127,7 +134,9 @@ type Eintrag = { art: 'sperre'; zeit: number; sperre: ModerationBlock } | { art:
 // Die Sperre, die am längsten läuft
 const aktiveSperre = computed(() => {
   const until = verlauf.value?.blockedUntil
-  return until == null ? null : (verlauf.value?.blocks.find((b) => b.blockedUntil === until) ?? { blockedUntil: until, reason: null, created: until, moderator: null })
+  return until == null
+    ? null
+    : (verlauf.value?.blocks.find((b) => b.blockedUntil === until) ?? { blockedUntil: until, reason: null, created: until, moderator: null, playBlocked: false })
 })
 
 // Sperren von vor der Spalte 'created' tragen das Datum der Migration: es liegt nach dem Ende der Sperre
