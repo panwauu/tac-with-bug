@@ -1083,7 +1083,13 @@
       "kanal": "Chat público „{name}“",
       "privat": "Chat privado: {leute}",
       "gruppe": "Chat em grupo „{name}“: {leute}"
-    }
+    },
+    "you-are-play-blocked-message": "A moderação bloqueou você até {0}, inclusive para jogar.",
+    "you-are-play-blocked-explanation": "Um moderador bloqueou você por comportamento ofensivo. Até lá você não pode iniciar nem entrar em partidas, assumir lugares nem escrever. Um bot assumiu suas partidas em andamento.",
+    "he-is-play-blocked-message": "A moderação bloqueou este jogador até {0}, inclusive para jogar.",
+    "play-blocked-summary": "Você está bloqueado para jogar",
+    "auchSpielen": "Bloquear também para jogar (um bot assume as partidas em andamento)",
+    "spielenGesperrt": "também para jogar"
   },
   "PlayerSearch": {
     "noResults": "Nenhum jogador encontrado"

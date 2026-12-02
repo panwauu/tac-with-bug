@@ -21,6 +21,7 @@ export async function getModerationData(sqlClient: pg.Pool, identifier?: UserIde
       blockeduntil: row.blockeduntil,
       reason: row.reason,
       insertedByUserId: row.insertedbyuserid,
+      playBlocked: row.play_blocked === true,
     }
   })
 }
@@ -31,15 +32,13 @@ export async function setModerationData(
   email: string,
   reason: string,
   validUntil: string,
-  insertedByUserId: number
+  insertedByUserId: number,
+  playBlocked = false
 ): Promise<Result<ModerationData, 'COULD_NOT_INSERT'>> {
-  const result = await sqlClient.query(`INSERT INTO moderation (userid, email, blockeduntil, reason, insertedbyuserid) VALUES ($1, $2, $3, $4, $5) RETURNING *;`, [
-    userID,
-    email,
-    validUntil,
-    reason,
-    insertedByUserId,
-  ])
+  const result = await sqlClient.query(
+    `INSERT INTO moderation (userid, email, blockeduntil, reason, insertedbyuserid, play_blocked) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *;`,
+    [userID, email, validUntil, reason, insertedByUserId, playBlocked]
+  )
 
   if (result.rowCount !== 1) {
     return err('COULD_NOT_INSERT')
@@ -52,6 +51,7 @@ export async function setModerationData(
     blockeduntil: result.rows[0].blockeduntil,
     reason: result.rows[0].reason,
     insertedByUserId: result.rows[0].insertedbyuserid,
+    playBlocked: result.rows[0].play_blocked === true,
   })
 }
 
@@ -66,6 +66,7 @@ export async function resetModerationDataOfUser(sqlClient: pg.Pool, userID: numb
       blockeduntil: row.blockeduntil,
       reason: row.reason,
       insertedByUserId: row.insertedbyuserid,
+      playBlocked: row.play_blocked === true,
     }
   })
 }

@@ -1,4 +1,10 @@
 <template>
+  <BlockedByModerationMessage
+    v-if="settingsStore.isBlockedFromPlaying"
+    :blocked-by-moderation-until="settingsStore.blockedFromPlayingUntil ?? ''"
+    :play-blocked="true"
+    style="margin: 5px auto; max-width: 640px"
+  />
   <div style="display: flex; flex-wrap: wrap; justify-content: center">
     <Tag
       :value="
@@ -199,6 +205,9 @@ import Tag from 'primevue/tag'
 import Select from 'primevue/select'
 import WaitingGame from '@/components/WaitingGame.vue'
 import WaitingGameCreator from '@/components/WaitingGameCreator.vue'
+import BlockedByModerationMessage from '@/components/BlockedByModerationMessage.vue'
+import { useToast } from 'primevue/usetoast'
+import { useSettingsStore } from '@/store/settings'
 import Brain from '@/components/icons/BrainSymbol.vue'
 import Heart from '@/components/icons/HeartSymbol.vue'
 
@@ -214,6 +223,8 @@ const infoStore = useServerInfoStore()
 const socket = injectStrict(SocketKey)
 
 const waitingStore = useWaitingStore()
+const settingsStore = useSettingsStore()
+const toast = useToast()
 
 t('Waiting.WaitingGameCreator.teams1Name')
 const nPlayersOptions = [
@@ -263,7 +274,7 @@ function startGameHandler(data: StartGameType) {
   router.push({ name: 'Game', query: data })
 }
 
-function joinGame(game: WaitingGameType) {
+async function joinGame(game: WaitingGameType) {
   if (!isLoggedIn.value) {
     return
   }
@@ -275,7 +286,9 @@ function joinGame(game: WaitingGameType) {
     return
   }
 
-  socket.emitWithAck(5000, 'waiting:joinGame', game.id)
+  const res = await socket.emitWithAck(5000, 'waiting:joinGame', game.id)
+  if (res?.error === 'BlockedFromPlaying')
+    toast.add({ severity: 'warn', summary: t('Moderation.play-blocked-summary'), detail: t('Moderation.you-are-play-blocked-explanation'), life: 6000 })
 }
 
 function addBot(data: { gameID: number; botID: number; playerIndex: number }) {

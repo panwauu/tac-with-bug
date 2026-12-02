@@ -7,6 +7,7 @@ import { editUserDescription, getUser } from '../services/user'
 import { selectRandomProfilePicture } from '../services/picture'
 import { getModerationData, resetModerationDataOfUser, setModerationData } from '../services/moderation'
 import { ModerationData } from '../sharedTypes/typesDBuser'
+import { applyPlayBlock } from '../socket/moderation'
 import Joi from 'joi'
 
 @Route('/')
@@ -71,16 +72,22 @@ export class DevController extends Controller {
   /**
    * Post moderation data (blocking of users)
    * customUntil is optional and should be in ISO format. Default value is +60 days.
+   * playBlocked: the user may not play either, running games are taken over by a bot.
    */
   @Tags('Moderation')
   @Security('jwt', ['admin'])
   @Post('/moderation')
   public async addModerationData(
     @Request() request: express.Request,
-    @Body() data: { username: string; reason: string; customUntil?: string },
+    @Body() data: { username: string; reason: string; customUntil?: string; playBlocked?: boolean },
     @Res() serverError: TsoaResponse<500, { message: string; details?: any }>
   ) {
-    const schema = Joi.object({ username: Joi.string().required(), reason: Joi.string().required(), customUntil: Joi.string().isoDate().optional() })
+    const schema = Joi.object({
+      username: Joi.string().required(),
+      reason: Joi.string().required(),
+      customUntil: Joi.string().isoDate().optional(),
+      playBlocked: Joi.boolean().optional(),
+    })
     const { error } = schema.validate(data)
     if (error != null) {
       return serverError(500, error)
@@ -99,10 +106,11 @@ export class DevController extends Controller {
 
     // Add moderation data
     const date = data.customUntil ?? new Date(Date.now() + 1000 * 60 * 60 * 24 * 60).toISOString()
-    const res = await setModerationData(request.app.locals.sqlClient, user.value.id, user.value.email, data.reason, date, request.userData.userID)
+    const res = await setModerationData(request.app.locals.sqlClient, user.value.id, user.value.email, data.reason, date, request.userData.userID, data.playBlocked === true)
     if (res.isErr()) {
       return serverError(500, { message: 'Could not insert moderation data', details: res.error })
     }
+    if (data.playBlocked === true) await applyPlayBlock(request.app.locals.sqlClient, user.value.id)
 
     return res.value
   }

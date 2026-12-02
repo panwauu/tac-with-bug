@@ -1083,7 +1083,13 @@
       "kanal": "Julkinen chat ”{name}”",
       "privat": "Yksityinen chat: {leute}",
       "gruppe": "Ryhmächat ”{name}”: {leute}"
-    }
+    },
+    "you-are-play-blocked-message": "Moderaattorit ovat estäneet sinut {0} asti, myös pelaamisen.",
+    "you-are-play-blocked-explanation": "Moderaattori esti sinut loukkaavan käytöksen vuoksi. Siihen asti et voi aloittaa pelejä tai liittyä niihin, ottaa paikkoja etkä kirjoittaa. Botti otti käynnissä olevat pelisi.",
+    "he-is-play-blocked-message": "Moderaattorit ovat estäneet tämän pelaajan {0} asti, myös pelaamisen.",
+    "play-blocked-summary": "Sinut on estetty pelaamasta",
+    "auchSpielen": "Estä myös pelaaminen (botti ottaa käynnissä olevat pelit)",
+    "spielenGesperrt": "myös pelaaminen"
   },
   "PlayerSearch": {
     "noResults": "Pelaajia ei löytynyt"

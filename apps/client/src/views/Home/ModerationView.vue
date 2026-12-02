@@ -119,8 +119,11 @@
               />
             </button>
             <span class="moderation-leise">
-              {{ t('Moderation.bis', { datum: datum(b.blockedUntil) }) }}
-              <template v-if="b.reason != null && b.reason !== ''">· {{ b.reason }}</template>
+              {{
+                [t('Moderation.bis', { datum: datum(b.blockedUntil) }), b.playBlocked ? t('Moderation.spielenGesperrt') : '', b.reason ?? '']
+                  .filter((x) => x !== '')
+                  .join(' · ')
+              }}
             </span>
             <Button
               class="moderation-aktionen"

@@ -1083,7 +1083,13 @@
       "kanal": "Offentlig chat «{name}»",
       "privat": "Privat chat: {leute}",
       "gruppe": "Gruppechat «{name}»: {leute}"
-    }
+    },
+    "you-are-play-blocked-message": "Moderatorene har sperret deg til {0}, også fra å spille.",
+    "you-are-play-blocked-explanation": "En moderator har sperret deg på grunn av støtende oppførsel. Frem til da kan du ikke starte eller bli med i partier, ta over plasser eller skrive. En bot har tatt over partiene dine som pågår.",
+    "he-is-play-blocked-message": "Moderatorene har sperret denne spilleren til {0}, også fra å spille.",
+    "play-blocked-summary": "Du er sperret fra å spille",
+    "auchSpielen": "Sperr også fra å spille (en bot tar over partier som pågår)",
+    "spielenGesperrt": "også fra å spille"
   },
   "PlayerSearch": {
     "noResults": "Ingen spillere funnet"

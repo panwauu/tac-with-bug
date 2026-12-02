@@ -31,6 +31,8 @@ export interface User {
   admin: boolean
   moderator: boolean
   blockedByModerationUntil: string | null
+  /** Set when a running block also keeps the user from playing */
+  blockedFromPlayingUntil: string | null
   prefersDarkMode: boolean | null
 }
 
@@ -41,4 +43,5 @@ export interface ModerationData {
   blockeduntil: string
   reason: string | null
   insertedByUserId: number
+  playBlocked: boolean
 }

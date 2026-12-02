@@ -105,7 +105,7 @@ export interface ClientToServerEvents extends Record<string, any> {
   'moderation:status': (cb: CallbackFunction<ModerationStatus>) => void
   'moderation:report': (data: { username: string; category: ReportCategory; body: string; message?: ReportedMessageRef }, cb: CallbackFunction<null>) => void
   'moderation:reports': (cb: CallbackFunction<ReportedUser[]>) => void
-  'moderation:block': (data: { username: string; days: number; reason: string; resetProfile: boolean }, cb: CallbackFunction<null>) => void
+  'moderation:block': (data: { username: string; days: number; reason: string; resetProfile: boolean; playBlocked?: boolean }, cb: CallbackFunction<null>) => void
   'moderation:unblock': (username: string, cb: CallbackFunction<null>) => void
   'moderation:dismiss': (username: string, cb: CallbackFunction<null>) => void
   'moderation:blocked': (cb: CallbackFunction<BlockedUser[]>) => void

@@ -1083,7 +1083,13 @@
       "kanal": "Genel sohbet “{name}”",
       "privat": "Özel sohbet: {leute}",
       "gruppe": "Grup sohbeti “{name}”: {leute}"
-    }
+    },
+    "you-are-play-blocked-message": "Moderasyon seni {0} tarihine kadar engelledi, oynamak da dahil.",
+    "you-are-play-blocked-explanation": "Bir moderatör seni saldırgan davranış nedeniyle engelledi. O zamana kadar oyun başlatamaz, oyunlara katılamaz, yer devralamaz ve yazamazsın. Devam eden oyunlarını bir bot devraldı.",
+    "he-is-play-blocked-message": "Moderasyon bu oyuncuyu {0} tarihine kadar engelledi, oynamak da dahil.",
+    "play-blocked-summary": "Oynaman engellendi",
+    "auchSpielen": "Oynamayı da engelle (devam eden oyunları bir bot devralır)",
+    "spielenGesperrt": "oynamak da dahil"
   },
   "PlayerSearch": {
     "noResults": "Oyuncu bulunamadı"

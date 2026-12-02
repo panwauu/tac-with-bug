@@ -111,9 +111,10 @@ export async function getOpenReports(pgPool: pg.Pool): Promise<ReportedUser[]> {
 
 /** All users who are blocked at the moment, the longest block first. Blocks can also be stored by email only. */
 export async function getBlockedUsers(pgPool: pg.Pool): Promise<BlockedUser[]> {
-  const res = await pgPool.query<{ username: string; blockeduntil: string; reason: string | null; moderator: string | null }>(
+  const res = await pgPool.query<{ username: string; blockeduntil: string; reason: string | null; moderator: string | null; play_blocked: boolean }>(
     `SELECT * FROM (
-      SELECT DISTINCT ON (u.id) u.username, m.blockeduntil, m.reason, u2.username AS moderator
+      SELECT DISTINCT ON (u.id) u.username, m.blockeduntil, m.reason, u2.username AS moderator,
+        EXISTS (SELECT 1 FROM moderation p WHERE (p.userid = u.id OR p.email = u.email) AND p.blockeduntil > NOW() AND p.play_blocked) AS play_blocked
       FROM moderation m
       JOIN users u ON (m.userid = u.id OR m.email = u.email)
       LEFT JOIN users u2 ON u2.id = m.insertedbyuserid
@@ -121,7 +122,7 @@ export async function getBlockedUsers(pgPool: pg.Pool): Promise<BlockedUser[]> {
       ORDER BY u.id, m.blockeduntil DESC
     ) b ORDER BY b.blockeduntil DESC;`
   )
-  return res.rows.map((row) => ({ username: row.username, blockedUntil: row.blockeduntil, reason: row.reason, moderator: row.moderator }))
+  return res.rows.map((row) => ({ username: row.username, blockedUntil: row.blockeduntil, reason: row.reason, moderator: row.moderator, playBlocked: row.play_blocked }))
 }
 
 /** The whole moderation history of a user: current block, all blocks ever issued and all reports with their outcome. */
@@ -129,8 +130,8 @@ export async function getUserHistory(pgPool: pg.Pool, username: string): Promise
   const user = await getUser(pgPool, { username })
   if (user.isErr()) return err('USER_NOT_FOUND')
 
-  const blocks = await pgPool.query<{ created: string; blockeduntil: string; reason: string | null; moderator: string | null }>(
-    `SELECT m.created, m.blockeduntil, m.reason, u2.username AS moderator
+  const blocks = await pgPool.query<{ created: string; blockeduntil: string; reason: string | null; moderator: string | null; play_blocked: boolean }>(
+    `SELECT m.created, m.blockeduntil, m.reason, u2.username AS moderator, m.play_blocked
     FROM moderation m
     LEFT JOIN users u2 ON u2.id = m.insertedbyuserid
     WHERE m.userid = $1 OR m.email = $2
@@ -164,7 +165,7 @@ export async function getUserHistory(pgPool: pg.Pool, username: string): Promise
   return ok({
     username: user.value.username,
     blockedUntil,
-    blocks: blocks.rows.map((b): ModerationBlock => ({ created: b.created, blockedUntil: b.blockeduntil, reason: b.reason, moderator: b.moderator })),
+    blocks: blocks.rows.map((b): ModerationBlock => ({ created: b.created, blockedUntil: b.blockeduntil, reason: b.reason, moderator: b.moderator, playBlocked: b.play_blocked })),
     reports: reports.rows.map((r): HandledReport => ({
       id: r.id,
       reporter: r.reporter,
@@ -269,7 +270,8 @@ export async function blockUser(
   username: string,
   days: number,
   reason: string,
-  resetProfile: boolean
+  resetProfile: boolean,
+  playBlocked = false
 ): Promise<Result<number, ModerationActionError>> {
   const user = await getUser(pgPool, { username })
   if (user.isErr()) return err('USER_NOT_FOUND')
@@ -280,7 +282,7 @@ export async function blockUser(
   }
 
   const until = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString()
-  const res = await setModerationData(pgPool, user.value.id, user.value.email, reason, until, moderatorID)
+  const res = await setModerationData(pgPool, user.value.id, user.value.email, reason, until, moderatorID, playBlocked)
   if (res.isErr()) return err('COULD_NOT_BLOCK')
 
   await closeReports(pgPool, user.value.id, moderatorID)

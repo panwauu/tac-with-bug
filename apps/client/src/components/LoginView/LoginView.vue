@@ -97,7 +97,7 @@ async function login() {
     settingsStore.setColorblind(response.colorBlindnessFlag, false)
     settingsStore.setDefaultPositions(response.gameDefaultPositions as [number, number], false)
     settingsStore.setAdmin(response.admin)
-    settingsStore.setBlockedByModerationUntil(response.blockedByModerationUntil)
+    settingsStore.setBlockedByModerationUntil(response.blockedByModerationUntil, response.blockedFromPlayingUntil)
     colorSchemeStore.setColorScheme(response.colorScheme, false)
     router.push({
       name: router.currentRoute.value.name != null ? router.currentRoute.value.name.toString() : 'Landing',

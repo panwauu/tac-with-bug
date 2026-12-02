@@ -59,9 +59,11 @@ import SelectButton from 'primevue/selectbutton'
 
 import { computed, ref } from 'vue'
 import { injectStrict, SocketKey } from '@/services/injections'
+import { useToast } from 'primevue/usetoast'
 
 const props = defineProps<{ visible: boolean }>()
 const socket = injectStrict(SocketKey)
+const toast = useToast()
 
 const emit = defineEmits<{ 'update:visible': [value: boolean] }>()
 
@@ -111,13 +113,15 @@ const privateModel = [
 ]
 const selectedPrivate = ref(privateModel[1])
 
-const createGame = () => {
-  socket.emitWithAck(5000, 'waiting:createGame', {
+const createGame = async () => {
+  const res = await socket.emitWithAck(5000, 'waiting:createGame', {
     nPlayers: selectedPlayers.value.value,
     nTeams: selectedTeams.value.value,
     meister: selectedMeister.value.value,
     private: selectedPrivate.value.value,
   })
+  if (res?.error === 'BlockedFromPlaying')
+    toast.add({ severity: 'warn', summary: t('Moderation.play-blocked-summary'), detail: t('Moderation.you-are-play-blocked-explanation'), life: 6000 })
   localVisible.value = false
 }
 
