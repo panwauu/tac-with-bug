@@ -785,7 +785,11 @@
       "add": "Adicionar emoji",
       "remove": "Remover",
       "moveLeft": "Para a esquerda",
-      "reset": "Restaurar padrão"
+      "reset": "Restaurar padrão",
+      "edit": "Mudar seleção",
+      "limit": "Na partida aparecem os primeiros {n} emojis da sua lista.",
+      "overLimit": "Não aparece na partida, traga-o para frente com a seta",
+      "full": "A barra está cheia. Remova um emoji para adicionar um novo."
     }
   },
   "Profile": {

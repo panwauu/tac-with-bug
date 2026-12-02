@@ -785,7 +785,11 @@
       "add": "Emoji ekle",
       "remove": "Kaldır",
       "moveLeft": "Sola taşı",
-      "reset": "Varsayılana dön"
+      "reset": "Varsayılana dön",
+      "edit": "Seçimi değiştir",
+      "limit": "Oyunda listenin ilk {n} emojisi görünür.",
+      "overLimit": "Oyunda görünmez, okla öne taşı",
+      "full": "Çubuk dolu. Yeni bir emoji eklemek için birini kaldır."
     }
   },
   "Profile": {

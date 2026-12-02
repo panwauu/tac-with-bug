@@ -785,7 +785,11 @@
       "add": "Legg til emoji",
       "remove": "Fjern",
       "moveLeft": "Flytt til venstre",
-      "reset": "Gjenopprett standard"
+      "reset": "Gjenopprett standard",
+      "edit": "Endre utvalg",
+      "limit": "I et parti vises de første {n} emojiene i listen din.",
+      "overLimit": "Vises ikke i partiet, flytt den frem med pilen",
+      "full": "Linjen er full. Fjern en emoji for å legge til en ny."
     }
   },
   "Profile": {

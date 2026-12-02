@@ -785,7 +785,11 @@
       "add": "Tilføj emoji",
       "remove": "Fjern",
       "moveLeft": "Flyt til venstre",
-      "reset": "Gendan standard"
+      "reset": "Gendan standard",
+      "edit": "Skift udvalg",
+      "limit": "I et spil vises de første {n} emojis på din liste.",
+      "overLimit": "Vises ikke i spillet, flyt den frem med pilen",
+      "full": "Bjælken er fuld. Fjern en emoji for at tilføje en ny."
     }
   },
   "Profile": {

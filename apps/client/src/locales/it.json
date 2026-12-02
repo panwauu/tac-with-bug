@@ -785,7 +785,11 @@
       "add": "Aggiungi emoji",
       "remove": "Rimuovi",
       "moveLeft": "Sposta a sinistra",
-      "reset": "Ripristina predefinite"
+      "reset": "Ripristina predefinite",
+      "edit": "Modifica selezione",
+      "limit": "In partita compaiono i primi {n} emoji della tua lista.",
+      "overLimit": "Non compare in partita, spostalo avanti con la freccia",
+      "full": "La barra è piena. Rimuovi un emoji per aggiungerne uno nuovo."
     }
   },
   "Profile": {
