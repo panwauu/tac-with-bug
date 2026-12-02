@@ -1089,7 +1089,9 @@
     "he-is-play-blocked-message": "La moderación ha bloqueado a este jugador hasta el {0}, también para jugar.",
     "play-blocked-summary": "Tienes prohibido jugar",
     "auchSpielen": "Bloquear también para jugar (un bot toma las partidas en curso)",
-    "spielenGesperrt": "también para jugar"
+    "spielenGesperrt": "también para jugar",
+    "reason": "Motivo: {0}",
+    "grundSichtbar": "El jugador bloqueado ve el motivo. Escríbelo de forma que pueda leerlo."
   },
   "PlayerSearch": {
     "noResults": "No se encontraron jugadores"

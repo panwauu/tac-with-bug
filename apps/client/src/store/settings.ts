@@ -12,6 +12,8 @@ export const useSettingsStore = defineStore('settings', {
     blockedByModerationUntil: useStorage<string | null>('TacSettingsBlockedByModerationUntil', null, localStorage),
     /** Set when the block also keeps the user from playing (no waiting games, rematches, taking a seat) */
     blockedFromPlayingUntil: useStorage<string | null>('TacSettingsBlockedFromPlayingUntil', null, localStorage),
+    /** Reason the moderator gave for the own block */
+    blockedByModerationReason: useStorage<string | null>('TacSettingsBlockedByModerationReason', null, localStorage),
     /** Partie gegen die KI: Pause nach jedem KI-Zug (nur in diesem Browser) */
     kiTempo: useStorage<'langsam' | 'normal' | 'schnell'>('TacSettingsKiTempo', 'normal', localStorage),
   }),
@@ -51,9 +53,10 @@ export const useSettingsStore = defineStore('settings', {
       }
       this.defaultPositions = positions
     },
-    setBlockedByModerationUntil(date: string | null, playUntil: string | null = null): void {
+    setBlockedByModerationUntil(date: string | null, playUntil: string | null = null, reason: string | null = null): void {
       this.blockedByModerationUntil = date
       this.blockedFromPlayingUntil = playUntil
+      this.blockedByModerationReason = reason
     },
   },
 })

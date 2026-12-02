@@ -1089,7 +1089,9 @@
     "he-is-play-blocked-message": "The moderators have blocked this player until {0}, including from playing.",
     "play-blocked-summary": "You are blocked from playing",
     "auchSpielen": "Also block from playing (a bot takes over running games)",
-    "spielenGesperrt": "also from playing"
+    "spielenGesperrt": "also from playing",
+    "reason": "Reason: {0}",
+    "grundSichtbar": "The blocked player sees the reason. Write it so he may read it."
   },
   "PlayerSearch": {
     "noResults": "No players found"

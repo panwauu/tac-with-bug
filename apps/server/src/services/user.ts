@@ -24,7 +24,8 @@ export async function getUser(sqlClient: pg.Pool, identifier: UserIdentifier): P
   const queryIdent = resolveUserIdentifier(identifier, 1)
   const query = `SELECT id, email, username, password, token, activated, locale, color_blindness_flag, lastlogin, registered, user_description, game_default_position, admin, moderator,
   	(SELECT MAX(m.blockeduntil) FROM moderation m WHERE (m.userid = users.id OR m.email = users.email) AND m.blockeduntil > NOW()) AS blockedByModerationUntil,
-  	(SELECT MAX(m.blockeduntil) FROM moderation m WHERE (m.userid = users.id OR m.email = users.email) AND m.blockeduntil > NOW() AND m.play_blocked) AS blockedFromPlayingUntil, prefers_dark_mode
+  	(SELECT MAX(m.blockeduntil) FROM moderation m WHERE (m.userid = users.id OR m.email = users.email) AND m.blockeduntil > NOW() AND m.play_blocked) AS blockedFromPlayingUntil,
+  	(SELECT m.reason FROM moderation m WHERE (m.userid = users.id OR m.email = users.email) AND m.blockeduntil > NOW() ORDER BY m.blockeduntil DESC LIMIT 1) AS blockedByModerationReason, prefers_dark_mode
   FROM users WHERE ${queryIdent.sql};`
   const res = await sqlClient.query(query, [queryIdent.value])
   if (res.rowCount !== 1) {
@@ -47,6 +48,7 @@ export async function getUser(sqlClient: pg.Pool, identifier: UserIdentifier): P
     moderator: res.rows[0].moderator,
     blockedByModerationUntil: res.rows[0].blockedbymoderationuntil,
     blockedFromPlayingUntil: res.rows[0].blockedfromplayinguntil,
+    blockedByModerationReason: res.rows[0].blockedbymoderationreason,
     prefersDarkMode: res.rows[0].prefers_dark_mode,
   })
 }
@@ -148,6 +150,7 @@ export async function signUpUser(sqlClient: pg.Pool, username: string, email: st
       moderator: res.rows[0].moderator,
       blockedByModerationUntil: null,
       blockedFromPlayingUntil: null,
+      blockedByModerationReason: null,
       prefersDarkMode: null,
     }
   })

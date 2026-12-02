@@ -1089,7 +1089,9 @@
     "he-is-play-blocked-message": "Moderaattorit ovat estäneet tämän pelaajan {0} asti, myös pelaamisen.",
     "play-blocked-summary": "Sinut on estetty pelaamasta",
     "auchSpielen": "Estä myös pelaaminen (botti ottaa käynnissä olevat pelit)",
-    "spielenGesperrt": "myös pelaaminen"
+    "spielenGesperrt": "myös pelaaminen",
+    "reason": "Syy: {0}",
+    "grundSichtbar": "Estetty pelaaja näkee syyn. Kirjoita se niin, että hän saa lukea sen."
   },
   "PlayerSearch": {
     "noResults": "Pelaajia ei löytynyt"

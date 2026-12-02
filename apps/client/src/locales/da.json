@@ -1089,7 +1089,9 @@
     "he-is-play-blocked-message": "Moderatorerne har spærret denne spiller indtil {0}, også fra at spille.",
     "play-blocked-summary": "Du er spærret fra at spille",
     "auchSpielen": "Spær også fra at spille (en bot overtager igangværende spil)",
-    "spielenGesperrt": "også fra at spille"
+    "spielenGesperrt": "også fra at spille",
+    "reason": "Grund: {0}",
+    "grundSichtbar": "Den spærrede spiller ser grunden. Skriv den, så han må læse den."
   },
   "PlayerSearch": {
     "noResults": "Ingen spillere fundet"

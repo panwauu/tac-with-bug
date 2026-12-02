@@ -1089,7 +1089,9 @@
     "he-is-play-blocked-message": "Dieser Spieler wurde von der Moderation bis zum {0} gesperrt, auch vom Spielen.",
     "play-blocked-summary": "Du bist vom Spielen gesperrt",
     "auchSpielen": "Auch vom Spielen sperren (laufende Partien übernimmt ein Bot)",
-    "spielenGesperrt": "auch vom Spielen"
+    "spielenGesperrt": "auch vom Spielen",
+    "reason": "Grund: {0}",
+    "grundSichtbar": "Der gesperrte Spieler sieht den Grund. Schreib ihn so, dass er ihn lesen darf."
   },
   "PlayerSearch": {
     "noResults": "Keine Spieler gefunden"

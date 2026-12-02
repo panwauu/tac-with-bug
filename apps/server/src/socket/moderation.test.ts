@@ -3,6 +3,7 @@ import { getUnauthenticatedSocket, getUsersWithSockets, UserWithSocket } from '.
 import { closeSockets } from '../test/handleSocket'
 import type { GeneralSocketC } from '../test/socket'
 import { createGame, getGame } from '../services/game'
+import { getUser } from '../services/user'
 
 describe('Moderation test suite via socket.io', () => {
   // UserA (index 0) is admin in the test database, the others are normal users
@@ -183,6 +184,10 @@ describe('Moderation test suite via socket.io', () => {
     expect((await createWaiting(target)).status).toBe(200)
 
     expect((await block(true)).status).toBe(200)
+    // The blocked player himself gets the end of the block from playing and the reason
+    const blockedUser = await getUser(testServer.pgPool, { id: target.id })
+    expect(blockedUser.isOk() && blockedUser.value.blockedFromPlayingUntil).not.toBeNull()
+    expect(blockedUser.isOk() && blockedUser.value.blockedByModerationReason).toBe('Test')
 
     // His seat went to a bot, his own entry moved outside of the seats, the human partner stays
     const afterwards = await getGame(testServer.pgPool, game.id)

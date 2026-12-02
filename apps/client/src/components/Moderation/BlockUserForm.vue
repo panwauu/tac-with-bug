@@ -44,6 +44,7 @@
       />
       {{ t('Moderation.auchSpielen') }}
     </label>
+    <small class="sperren-hinweis">{{ t('Moderation.grundSichtbar') }}</small>
   </form>
 </template>
 
@@ -106,6 +107,11 @@ async function sperren() {
 }
 .sperren-grund {
   flex: 1 1 180px;
+}
+.sperren-hinweis {
+  display: block;
+  margin-top: 4px;
+  color: var(--p-text-muted-color);
 }
 .sperren-check {
   display: flex;

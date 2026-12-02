@@ -1089,7 +1089,9 @@
     "he-is-play-blocked-message": "Moderasyon bu oyuncuyu {0} tarihine kadar engelledi, oynamak da dahil.",
     "play-blocked-summary": "Oynaman engellendi",
     "auchSpielen": "Oynamayı da engelle (devam eden oyunları bir bot devralır)",
-    "spielenGesperrt": "oynamak da dahil"
+    "spielenGesperrt": "oynamak da dahil",
+    "reason": "Sebep: {0}",
+    "grundSichtbar": "Engellenen oyuncu sebebi görür. Onu okuyabileceği şekilde yaz."
   },
   "PlayerSearch": {
     "noResults": "Oyuncu bulunamadı"

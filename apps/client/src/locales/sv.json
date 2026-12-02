@@ -1089,7 +1089,9 @@
     "he-is-play-blocked-message": "Moderatorerna har spärrat den här spelaren till {0}, även från att spela.",
     "play-blocked-summary": "Du är spärrad från att spela",
     "auchSpielen": "Spärra även från att spela (en bot tar över pågående partier)",
-    "spielenGesperrt": "även från att spela"
+    "spielenGesperrt": "även från att spela",
+    "reason": "Anledning: {0}",
+    "grundSichtbar": "Den spärrade spelaren ser anledningen. Skriv den så att han får läsa den."
   },
   "PlayerSearch": {
     "noResults": "Inga spelare hittades"
