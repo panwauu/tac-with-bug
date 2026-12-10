@@ -30,6 +30,9 @@
   "overrides": {
     "email-templates": {
       "nodemailer": "^10.6.1"
+    },
+    "engine.io-client": {
+      "ws": "^8.23.0"
     }
   }
 }
