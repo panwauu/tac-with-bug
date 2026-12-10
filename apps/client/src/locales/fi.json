@@ -785,7 +785,11 @@
       "add": "Lisää emoji",
       "remove": "Poista",
       "moveLeft": "Siirrä vasemmalle",
-      "reset": "Palauta oletus"
+      "reset": "Palauta oletus",
+      "edit": "Muuta valintaa",
+      "limit": "Pelissä näkyvät listasi {n} ensimmäistä emojia.",
+      "overLimit": "Ei näy pelissä, siirrä se eteen nuolella",
+      "full": "Palkki on täynnä. Poista emoji lisätäksesi uuden."
     }
   },
   "Profile": {

@@ -785,7 +785,11 @@
       "add": "Add emoji",
       "remove": "Remove",
       "moveLeft": "Move left",
-      "reset": "Restore default"
+      "reset": "Restore default",
+      "edit": "Change selection",
+      "limit": "In a game, the first {n} emojis of your list appear.",
+      "overLimit": "Not shown in a game, move it forward with the arrow",
+      "full": "The bar is full. Remove an emoji to add a new one."
     }
   },
   "Profile": {

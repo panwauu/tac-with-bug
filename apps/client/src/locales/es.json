@@ -785,7 +785,11 @@
       "add": "Añadir emoji",
       "remove": "Quitar",
       "moveLeft": "Mover a la izquierda",
-      "reset": "Restablecer"
+      "reset": "Restablecer",
+      "edit": "Cambiar selección",
+      "limit": "En la partida aparecen los primeros {n} emojis de tu lista.",
+      "overLimit": "No aparece en la partida, muévelo hacia delante con la flecha",
+      "full": "La barra está llena. Quita un emoji para añadir uno nuevo."
     }
   },
   "Profile": {

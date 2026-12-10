@@ -136,8 +136,20 @@
     <EmojiSelector
       :misc-state="miscState"
       @close="opRef?.hide()"
+      @bearbeiten="emojisBearbeiten"
     />
   </Popover>
+
+  <!-- Emojis im Spiel bearbeiten: dieselbe Ansicht wie in den Einstellungen, die Partie bleibt offen -->
+  <Dialog
+    v-model:visible="emojiDialog"
+    :header="t('Settings.InGameEmojis.header')"
+    modal
+    dismissable-mask
+    style="width: min(28rem, 95vw)"
+  >
+    <SettingsInGameEmojis />
+  </Dialog>
 </template>
 
 <script setup lang="ts">
@@ -145,6 +157,8 @@ import ProfilePicture from '@/components/ProfilePicture.vue'
 import Aussetzen from '@/components/icons/AussetzenSymbol.vue'
 import CardImage from '@/components/assets/CardImage.vue'
 import Popover from 'primevue/popover'
+import Dialog from 'primevue/dialog'
+import SettingsInGameEmojis from '@/components/SettingsView/SettingsInGameEmojis.vue'
 import EmojiSelector from './EmojiSelector.vue'
 
 import type { PositionStylesState } from '@/services/compositionGame/usePositionStyles'
@@ -157,6 +171,12 @@ import { botInfo } from '@/views/kiStufen'
 
 const { t } = useI18n()
 const opRef = ref<undefined | InstanceType<typeof Popover>>()
+// Stift in der Emoji-Leiste: Leiste schließen, Bearbeiten-Fenster öffnen
+const emojiDialog = ref(false)
+function emojisBearbeiten() {
+  opRef.value?.hide()
+  emojiDialog.value = true
+}
 const botRef = ref<undefined | InstanceType<typeof Popover>>()
 const gezeigterBot = ref<number | null>(null)
 
