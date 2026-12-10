@@ -36,11 +36,20 @@
       />
       {{ t('Moderation.profilZuruecksetzen') }}
     </label>
+    <label class="sperren-check">
+      <Checkbox
+        v-model="spielenSperren"
+        binary
+        size="small"
+      />
+      {{ t('Moderation.auchSpielen') }}
+    </label>
+    <small class="sperren-hinweis">{{ t('Moderation.grundSichtbar') }}</small>
   </form>
 </template>
 
 <script setup lang="ts">
-// Sperrformular der Moderation: Dauer, Grund und optional Profilbild und Profiltext zurücksetzen
+// Sperrformular der Moderation: Dauer, Grund und optional Profilbild und Profiltext zurücksetzen und auch vom Spielen sperren
 import Button from 'primevue/button'
 import Checkbox from 'primevue/checkbox'
 import InputText from 'primevue/inputtext'
@@ -60,6 +69,8 @@ const socket = injectStrict(SocketKey)
 const tage = ref<number | undefined>()
 const grund = ref('')
 const zuruecksetzen = ref(false)
+// Auch vom Spielen sperren: keine Warteräume, Revanchen und Platzübernahmen, laufende Partien übernimmt ein Bot
+const spielenSperren = ref(false)
 const laeuft = ref(false)
 
 const dauerOptionen = [1, 7, 30, 365].map((d) => ({ value: d, label: t(`Moderation.dauerTage.d${d}`) }))
@@ -72,6 +83,7 @@ async function sperren() {
     days: tage.value,
     reason: grund.value.trim(),
     resetProfile: zuruecksetzen.value,
+    playBlocked: spielenSperren.value,
   })
   laeuft.value = false
   if (res.status !== 200) {
@@ -82,6 +94,7 @@ async function sperren() {
   grund.value = ''
   tage.value = undefined
   zuruecksetzen.value = false
+  spielenSperren.value = false
   emit('blocked')
 }
 </script>
@@ -94,6 +107,11 @@ async function sperren() {
 }
 .sperren-grund {
   flex: 1 1 180px;
+}
+.sperren-hinweis {
+  display: block;
+  margin-top: 4px;
+  color: var(--p-text-muted-color);
 }
 .sperren-check {
   display: flex;

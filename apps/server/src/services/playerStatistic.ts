@@ -249,6 +249,7 @@ export async function getDataForProfilePage(sqlClient: pg.Pool, username: string
     userDescription: user.value.userDescription,
     registered: user.value.registered,
     blockedByModerationUntil: user.value.blockedByModerationUntil,
+    blockedFromPlayingUntil: user.value.blockedFromPlayingUntil,
     coopBest4: stat.wl.coopBest4,
     coopBest6: stat.wl.coopBest6,
     coopWorst4: stat.wl.coopWorst4,

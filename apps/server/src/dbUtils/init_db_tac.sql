@@ -703,6 +703,9 @@ CREATE TABLE moderation (
   email varchar(255),
   blockeduntil timestamptz NOT NULL,
   reason varchar(200),
+  -- TRUE: the user may not play either (no waiting games, rematches or taking a seat; running games go to a bot),
+  -- FALSE: only chat, friend requests, profile and tournaments are blocked
+  play_blocked BOOLEAN NOT NULL DEFAULT FALSE,
   created timestamptz NOT NULL DEFAULT current_timestamp
 );
 

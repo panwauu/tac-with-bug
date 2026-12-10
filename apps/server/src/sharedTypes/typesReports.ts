@@ -60,6 +60,8 @@ export interface ModerationBlock {
   blockedUntil: string
   reason: string | null
   moderator: string | null
+  /** The block also keeps the user from playing */
+  playBlocked: boolean
 }
 
 /** Everything the moderation knows about one user: current block, all blocks and all reports */
@@ -76,6 +78,8 @@ export interface BlockedUser {
   blockedUntil: string
   reason: string | null
   moderator: string | null
+  /** The block also keeps the user from playing */
+  playBlocked: boolean
 }
 
 export interface ModerationStatus {
