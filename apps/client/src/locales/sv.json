@@ -1088,6 +1088,14 @@
       "privat": "Privat chatt: {leute}",
       "gruppe": "Gruppchatt ”{name}”: {leute}"
     },
+    "letzte": {
+      "zeigen": "Visa senaste meddelanden",
+      "ausblenden": "Dölj senaste meddelanden",
+      "hinweis": "Offentliga chattar och spelchattar från de {tage} dagarna före anmälan, inga privata chattar.",
+      "leer": "Inga meddelanden i offentliga chattar eller spelchattar under den tiden.",
+      "mehr": "Äldre meddelanden visas inte",
+      "umfeld": "Visa chatten runt omkring"
+    },
     "you-are-play-blocked-message": "Moderatorerna har spärrat dig till {0}, även från att spela.",
     "you-are-play-blocked-explanation": "En moderator har spärrat dig på grund av stötande beteende. Fram till dess kan du inte starta eller gå med i partier, ta över platser eller skriva. En bot har tagit över dina pågående partier.",
     "he-is-play-blocked-message": "Moderatorerna har spärrat den här spelaren till {0}, även från att spela.",

@@ -1088,6 +1088,14 @@
       "privat": "Privater Chat: {leute}",
       "gruppe": "Gruppenchat „{name}“: {leute}"
     },
+    "letzte": {
+      "zeigen": "Letzte Nachrichten zeigen",
+      "ausblenden": "Letzte Nachrichten ausblenden",
+      "hinweis": "Öffentliche Chats und Partie-Chats aus den {tage} Tagen vor der Meldung, keine privaten Chats.",
+      "leer": "Keine Nachrichten in öffentlichen Chats und Partie-Chats in dieser Zeit.",
+      "mehr": "Ältere Nachrichten nicht gezeigt",
+      "umfeld": "Chat darum zeigen"
+    },
     "you-are-play-blocked-message": "Du wurdest von der Moderation bis zum {0} gesperrt, auch vom Spielen.",
     "you-are-play-blocked-explanation": "Du wurdest von einem Moderator wegen anstößigen Verhaltens gesperrt. Bis dahin kannst du keine Partien starten oder beitreten, keine Plätze übernehmen und nicht schreiben. Laufende Partien hat ein Bot übernommen.",
     "he-is-play-blocked-message": "Dieser Spieler wurde von der Moderation bis zum {0} gesperrt, auch vom Spielen.",

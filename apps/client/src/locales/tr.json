@@ -1088,6 +1088,14 @@
       "privat": "Özel sohbet: {leute}",
       "gruppe": "Grup sohbeti “{name}”: {leute}"
     },
+    "letzte": {
+      "zeigen": "Son mesajları göster",
+      "ausblenden": "Son mesajları gizle",
+      "hinweis": "Bildirimden önceki {tage} günün herkese açık sohbetleri ve oyun sohbetleri, özel sohbetler yok.",
+      "leer": "Bu sürede herkese açık sohbetlerde ve oyun sohbetlerinde mesaj yok.",
+      "mehr": "Daha eski mesajlar gösterilmiyor",
+      "umfeld": "Etrafındaki sohbeti göster"
+    },
     "you-are-play-blocked-message": "Moderasyon seni {0} tarihine kadar engelledi, oynamak da dahil.",
     "you-are-play-blocked-explanation": "Bir moderatör seni saldırgan davranış nedeniyle engelledi. O zamana kadar oyun başlatamaz, oyunlara katılamaz, yer devralamaz ve yazamazsın. Devam eden oyunlarını bir bot devraldı.",
     "he-is-play-blocked-message": "Moderasyon bu oyuncuyu {0} tarihine kadar engelledi, oynamak da dahil.",

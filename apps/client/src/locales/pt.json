@@ -1088,6 +1088,14 @@
       "privat": "Chat privado: {leute}",
       "gruppe": "Chat em grupo „{name}“: {leute}"
     },
+    "letzte": {
+      "zeigen": "Mostrar últimas mensagens",
+      "ausblenden": "Ocultar últimas mensagens",
+      "hinweis": "Chats públicos e chats de partida dos {tage} dias antes da denúncia, sem chats privados.",
+      "leer": "Nenhuma mensagem em chats públicos ou de partida nesse período.",
+      "mehr": "Mensagens mais antigas não mostradas",
+      "umfeld": "Mostrar o chat ao redor"
+    },
     "you-are-play-blocked-message": "A moderação bloqueou você até {0}, inclusive para jogar.",
     "you-are-play-blocked-explanation": "Um moderador bloqueou você por comportamento ofensivo. Até lá você não pode iniciar nem entrar em partidas, assumir lugares nem escrever. Um bot assumiu suas partidas em andamento.",
     "he-is-play-blocked-message": "A moderação bloqueou este jogador até {0}, inclusive para jogar.",

@@ -8,6 +8,7 @@ import type {
   ReportContext,
   ReportContextMessage,
   ReportContextPlace,
+  RecentMessages,
   ReportedMessageRef,
   ReportedUser,
   UserModerationHistory,
@@ -208,22 +209,7 @@ export async function getReportContext(pgPool: pg.Pool, reportID: number): Promi
   )
   if (channelMessage.rowCount === 1) {
     const { id, channel } = channelMessage.rows[0]
-    const query = (op: string, order: string, limit: number) =>
-      pgPool.query<Row>(
-        `SELECT m.id, u.username AS sender, m.body, m.created FROM channel_messages m LEFT JOIN users u ON u.id = m.sender
-        WHERE m.channel = $1 AND m.id ${op} $2 ORDER BY m.id ${order} LIMIT $3;`,
-        [channel, id, limit + 1]
-      )
-    const [before, after] = await Promise.all([query('<', 'DESC', contextBefore), query('>=', 'ASC', contextAfter + 1)])
-    const game = /^g-(\d+)$/.exec(channel)
-    const place: ReportContextPlace =
-      game != null ? { type: 'game', gameID: Number.parseInt(game[1]) } : /^w-\d+$/.test(channel) ? { type: 'waiting' } : { type: 'channel', channel }
-    return ok({
-      place,
-      messages: zeilen([...before.rows.slice(0, contextBefore).reverse(), ...after.rows.slice(0, contextAfter + 1)], id),
-      moreBefore: before.rows.length > contextBefore,
-      moreAfter: after.rows.length > contextAfter + 1,
-    })
+    return ok(await channelContext(pgPool, id, channel))
   }
 
   const chatMessage = await pgPool.query<{ id: number; chatid: number; group_chat: boolean; group_name: string | null }>(
@@ -251,6 +237,73 @@ export async function getReportContext(pgPool: pg.Pool, reportID: number): Promi
     moreBefore: before.rows.length > contextBefore,
     moreAfter: after.rows.length > contextAfter + 1,
   })
+}
+
+/** Where a channel message was written: game chat, waiting room or a public channel. */
+function placeOfChannel(channel: string): ReportContextPlace {
+  const game = /^g-(\d+)$/.exec(channel)
+  if (game != null) return { type: 'game', gameID: Number.parseInt(game[1]) }
+  return /^w-\d+$/.test(channel) ? { type: 'waiting' } : { type: 'channel', channel }
+}
+
+/** The messages around one channel message (public, waiting room or game chat). */
+async function channelContext(pgPool: pg.Pool, id: number, channel: string): Promise<ReportContext> {
+  type Row = { id: number; sender: string | null; body: string; created: string }
+  const query = (op: string, order: string, limit: number) =>
+    pgPool.query<Row>(
+      `SELECT m.id, u.username AS sender, m.body, m.created FROM channel_messages m LEFT JOIN users u ON u.id = m.sender
+      WHERE m.channel = $1 AND m.id ${op} $2 ORDER BY m.id ${order} LIMIT $3;`,
+      [channel, id, limit + 1]
+    )
+  const [before, after] = await Promise.all([query('<', 'DESC', contextBefore), query('>=', 'ASC', contextAfter + 1)])
+  const rows = [...before.rows.slice(0, contextBefore).reverse(), ...after.rows.slice(0, contextAfter + 1)]
+  return {
+    place: placeOfChannel(channel),
+    messages: rows.map((r) => ({ sender: r.sender, body: r.body, created: r.created, reported: r.id === id })),
+    moreBefore: before.rows.length > contextBefore,
+    moreAfter: after.rows.length > contextAfter + 1,
+  }
+}
+
+export const recentMessagesDays = 14
+export const recentMessagesLimit = 30
+
+/**
+ * For a report without a message (made from the profile): the last messages of the reported user in public
+ * channels, waiting rooms and game chats from the days before the report, newest first.
+ * Private and group chats (chat_messages) are never read here: moderators see those only when a message
+ * from them was reported directly.
+ */
+export async function getRecentMessages(pgPool: pg.Pool, reportID: number): Promise<Result<RecentMessages, 'REPORT_NOT_FOUND'>> {
+  const report = await pgPool.query<{ userid: number; created: Date }>('SELECT userid, created FROM reports WHERE id = $1;', [reportID])
+  if (report.rowCount !== 1) return err('REPORT_NOT_FOUND')
+  const { userid, created } = report.rows[0]
+  const res = await pgPool.query<{ id: number; channel: string; body: string; created: string }>(
+    `SELECT id, channel, body, created FROM channel_messages
+    WHERE sender = $1 AND created <= $2 AND created > $2 - make_interval(days => $3) ORDER BY id DESC LIMIT $4;`,
+    [userid, created, recentMessagesDays, recentMessagesLimit + 1]
+  )
+  return ok({
+    messages: res.rows.slice(0, recentMessagesLimit).map((r) => ({ id: r.id, place: placeOfChannel(r.channel), body: r.body, created: r.created })),
+    more: res.rows.length > recentMessagesLimit,
+    since: new Date(created.getTime() - recentMessagesDays * 24 * 60 * 60 * 1000).toISOString(),
+  })
+}
+
+/**
+ * The chat around one of the messages from getRecentMessages. Only messages of the reported user from that
+ * time can be opened, so a moderator cannot look into other channel messages by their ID.
+ */
+export async function getRecentMessageContext(pgPool: pg.Pool, reportID: number, messageID: number): Promise<Result<ReportContext, 'REPORT_NOT_FOUND' | 'MESSAGE_NOT_FOUND'>> {
+  const report = await pgPool.query<{ userid: number; created: Date }>('SELECT userid, created FROM reports WHERE id = $1;', [reportID])
+  if (report.rowCount !== 1) return err('REPORT_NOT_FOUND')
+  const { userid, created } = report.rows[0]
+  const message = await pgPool.query<{ channel: string }>(
+    `SELECT channel FROM channel_messages WHERE id = $1 AND sender = $2 AND created <= $3 AND created > $3 - make_interval(days => $4);`,
+    [messageID, userid, created, recentMessagesDays]
+  )
+  if (message.rowCount !== 1) return err('MESSAGE_NOT_FOUND')
+  return ok(await channelContext(pgPool, messageID, message.rows[0].channel))
 }
 
 /** Marks all open reports of a user as handled. */

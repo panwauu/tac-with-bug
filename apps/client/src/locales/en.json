@@ -1088,6 +1088,14 @@
       "privat": "Private chat: {leute}",
       "gruppe": "Group chat “{name}”: {leute}"
     },
+    "letzte": {
+      "zeigen": "Show recent messages",
+      "ausblenden": "Hide recent messages",
+      "hinweis": "Public chats and game chats from the {tage} days before the report, no private chats.",
+      "leer": "No messages in public chats and game chats in that time.",
+      "mehr": "Older messages not shown",
+      "umfeld": "Show the chat around it"
+    },
     "you-are-play-blocked-message": "The moderators have blocked you until {0}, including from playing.",
     "you-are-play-blocked-explanation": "A moderator blocked you because of offensive behaviour. Until then you can't start or join games, take over seats or write messages. A bot took over your running games.",
     "he-is-play-blocked-message": "The moderators have blocked this player until {0}, including from playing.",

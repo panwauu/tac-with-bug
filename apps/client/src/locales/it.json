@@ -1088,6 +1088,14 @@
       "privat": "Chat privata: {leute}",
       "gruppe": "Chat di gruppo «{name}»: {leute}"
     },
+    "letzte": {
+      "zeigen": "Mostra ultimi messaggi",
+      "ausblenden": "Nascondi ultimi messaggi",
+      "hinweis": "Chat pubbliche e chat di partita dei {tage} giorni prima della segnalazione, nessuna chat privata.",
+      "leer": "Nessun messaggio nelle chat pubbliche o di partita in quel periodo.",
+      "mehr": "Messaggi più vecchi non mostrati",
+      "umfeld": "Mostra la chat intorno"
+    },
     "you-are-play-blocked-message": "La moderazione ti ha bloccato fino al {0}, anche dal gioco.",
     "you-are-play-blocked-explanation": "Un moderatore ti ha bloccato per comportamento offensivo. Fino ad allora non puoi avviare o unirti a partite, prendere posti né scrivere. Un bot ha preso le tue partite in corso.",
     "he-is-play-blocked-message": "La moderazione ha bloccato questo giocatore fino al {0}, anche dal gioco.",

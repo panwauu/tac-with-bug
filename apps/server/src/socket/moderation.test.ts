@@ -371,6 +371,55 @@ describe('Moderation test suite via socket.io', () => {
     await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:dismiss', target.username)
   })
 
+  test('For a report from the profile, moderators see the recent public and game chat messages, never private chats', async () => {
+    const target = usersWithSockets[3]
+    const reporter = usersWithSockets[5]
+    const inChannel = (channel: string, sender: number, body: string, daysAgo = 0) =>
+      testServer.pgPool.query<{ id: number }>(
+        'INSERT INTO channel_messages (channel, sender, body, created) VALUES ($1, $2, $3, NOW() - make_interval(days => $4)) RETURNING id;',
+        [channel, sender, body, daysAgo]
+      )
+    await inChannel('g-515151', target.id, 'too old', 20)
+    await inChannel('g-515151', reporter.id, 'question in game')
+    const inGame = await inChannel('g-515151', target.id, 'rude in game', 2)
+    await inChannel('w-77', target.id, 'rude in waiting room', 1)
+    await inChannel('general', target.id, 'rude in general')
+    const chat = await testServer.pgPool.query<{ id: number }>('INSERT INTO chats (group_chat) VALUES (FALSE) RETURNING id;')
+    await testServer.pgPool.query('INSERT INTO users_to_chats (userid, chatid) VALUES ($1, $2);', [target.id, chat.rows[0].id])
+    await testServer.pgPool.query('INSERT INTO chat_messages (sender, chatid, body) VALUES ($1, $2, $3);', [target.id, chat.rows[0].id, 'private words'])
+
+    // Reported from the profile: no message
+    const res = await reporter.socket.emitWithAck(5000, 'moderation:report', { username: target.username, category: 'chat', body: 'insults everybody' })
+    expect(res.status).toBe(200)
+    // Written after the report: not part of it
+    await inChannel('general', target.id, 'after the report')
+    const reports = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:reports')
+    const reportID = reports.data?.find((r) => r.username === target.username)?.reports[0].id ?? 0
+    expect(reportID).toBeGreaterThan(0)
+
+    expect((await reporter.socket.emitWithAck(5000, 'moderation:recentMessages', reportID)).status).toBe(403)
+    const recent = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:recentMessages', reportID)
+    expect(recent.status).toBe(200)
+    expect(recent.data?.messages.map((m) => m.body)).toEqual(['rude in general', 'rude in waiting room', 'rude in game'])
+    expect(recent.data?.messages.map((m) => m.place)).toEqual([{ type: 'channel', channel: 'general' }, { type: 'waiting' }, { type: 'game', gameID: 515151 }])
+    expect(recent.data?.more).toBe(false)
+
+    // The chat around one of them
+    const context = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:recentMessageContext', { reportID, messageID: inGame.rows[0].id })
+    expect(context.status).toBe(200)
+    expect(context.data?.messages.map((m) => [m.body, m.reported])).toEqual([
+      ['too old', false],
+      ['question in game', false],
+      ['rude in game', true],
+    ])
+    // Only messages of the reported user from that time can be opened
+    const other = await inChannel('g-515151', reporter.id, 'not his')
+    const refused = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:recentMessageContext', { reportID, messageID: other.rows[0].id })
+    expect(refused.error).toBe('MESSAGE_NOT_FOUND')
+    expect((await reporter.socket.emitWithAck(5000, 'moderation:recentMessageContext', { reportID, messageID: inGame.rows[0].id })).status).toBe(403)
+    await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:dismiss', target.username)
+  })
+
   test('Only admins name moderators, who then see the reports', async () => {
     const notAdmin = await usersWithSockets[1].socket.emitWithAck(5000, 'moderation:setModerator', { username: usersWithSockets[1].username, moderator: true })
     expect(notAdmin.status).toBe(403)
