@@ -217,6 +217,47 @@ describe('Moderation test suite via socket.io', () => {
     await testServer.pgPool.query('UPDATE games SET running = FALSE WHERE id = $1;', [game.id])
   })
 
+  test('A player blocked from playing cannot get ready in a rematch that another player opened', async () => {
+    const target = usersWithSockets[5]
+    const other = usersWithSockets[1]
+    const game = await createGame(
+      testServer.pgPool,
+      2,
+      [target.id, other.id, null, null],
+      [null, null, 19, 19],
+      true,
+      false,
+      ['red', 'blue', 'green', 'yellow'],
+      undefined,
+      undefined
+    )
+    await testServer.pgPool.query('UPDATE games SET running = FALSE, rematch_open = TRUE WHERE id = $1;', [game.id])
+    const block = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:block', {
+      username: target.username,
+      days: 3,
+      reason: 'Test',
+      resetProfile: false,
+      playBlocked: true,
+    })
+    expect(block.status).toBe(200)
+
+    // The rematch seats every player of the finished game, the blocked one included
+    const rematch = await other.socket.emitWithAck(5000, 'waiting:createRematch', { gameID: game.id })
+    expect(rematch.ok).toBe(true)
+    const waiting = await testServer.pgPool.query<{ id: number }>('SELECT id FROM waitinggames WHERE $1 IN (player0, player1, player2, player3, player4, player5);', [target.id])
+    expect(waiting.rowCount).toBe(1)
+
+    // No game starts without him being ready, and he cannot get ready
+    const ready = await target.socket.emitWithAck(5000, 'waiting:readyPlayer', { gameID: waiting.rows[0].id })
+    expect(ready.status).toBe(400)
+    expect(ready.error).toBe('BlockedFromPlaying')
+    expect((await testServer.pgPool.query('SELECT 1 FROM waitinggames WHERE id = $1;', [waiting.rows[0].id])).rowCount).toBe(1)
+
+    await target.socket.emitWithAck(5000, 'waiting:removePlayer', target.username)
+    await other.socket.emitWithAck(5000, 'waiting:removePlayer', other.username)
+    await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:unblock', target.username)
+  })
+
   test('A chat message can be reported; the server stores a copy, but only of messages the reporter can see', async () => {
     const target = usersWithSockets[2]
     expect((await target.socket.emitWithAck(5000, 'channel:sendMessage', { channel: 'general', body: 'reported words' })).status).toBe(200)

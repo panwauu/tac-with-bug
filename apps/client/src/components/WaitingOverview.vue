@@ -314,10 +314,12 @@ function removeBot(data: { gameID: number; playerIndex: number }) {
   socket.emitWithAck(5000, 'waiting:removeBot', data.gameID, data.playerIndex)
 }
 
-function setPlayerReady(gameID: number) {
-  socket.emitWithAck(5000, 'waiting:readyPlayer', {
+async function setPlayerReady(gameID: number) {
+  const res = await socket.emitWithAck(5000, 'waiting:readyPlayer', {
     gameID: gameID,
   })
+  if (res?.error === 'BlockedFromPlaying')
+    toast.add({ severity: 'warn', summary: t('Moderation.play-blocked-summary'), detail: t('Moderation.you-are-play-blocked-explanation'), life: 6000 })
 }
 
 function setPlayerColor(usernameToChange: string, gameID: number, color: string, botIndex: number | null) {
