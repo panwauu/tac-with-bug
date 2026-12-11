@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
 import { injectStrict, SocketKey } from '@/services/injections'
-import { isEmoji } from '@/store/messages'
+import { isEmoji, useMessagesStore } from '@/store/messages'
 import type { ChatMessage } from '@/../../server/src/sharedTypes/chat'
 import type { PositionStylesState } from '@/services/compositionGame/usePositionStyles'
 import type { MiscStateType } from '@/services/compositionGame/useMisc'
@@ -36,6 +36,7 @@ const props = defineProps<{
 }>()
 
 const socket = injectStrict(SocketKey)
+const messagesStore = useMessagesStore()
 
 const emojiMessages = ref<{ pos: string; text: string }[]>([])
 
@@ -49,6 +50,9 @@ function onNewMessage(data: { channel: string; messages: ChatMessage[] }) {
 
   const body = data.messages[data.messages.length - 1].body
   const sender = data.messages[data.messages.length - 1].sender
+  if (sender != null && messagesStore.ignoredUsers.includes(sender)) {
+    return
+  }
 
   const index = props.miscState.players.findIndex((p) => {
     return p.name === sender

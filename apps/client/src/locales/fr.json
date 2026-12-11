@@ -967,6 +967,11 @@
       "acceptRequest": "Accepter la demande"
     }
   },
+  "Ignore": {
+    "hide": "Masquer",
+    "show": "Afficher à nouveau",
+    "explanation": "Tu ne vois plus les messages de ce joueur, et il ne peut plus t'écrire ni t'envoyer de demande d'ami."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Quelque chose s'est mal passé",

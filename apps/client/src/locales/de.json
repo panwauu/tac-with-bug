@@ -967,6 +967,11 @@
       "acceptRequest": "Anfrage annehmen"
     }
   },
+  "Ignore": {
+    "hide": "Ausblenden",
+    "show": "Wieder einblenden",
+    "explanation": "Du siehst keine Nachrichten dieses Spielers mehr, und er kann dir keinen Chat und keine Freundschaftsanfrage schicken."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Da ist etwas schiefgegangen",

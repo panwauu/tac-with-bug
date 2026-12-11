@@ -99,6 +99,10 @@ export interface ClientToServerEvents extends Record<string, any> {
   'friends:ofUser': (username: string, cb: CallbackFunction<Friend[]>) => void
   'friends:isFriendOnline': (username: string, cb: CallbackFunction<boolean>) => void
 
+  // users that I hide (ignore.ts)
+  'ignore:list': (cb: CallbackFunction<string[]>) => void
+  'ignore:set': (data: { username: string; ignore: boolean }, cb: CallbackFunction<string[]>) => void
+
   // games against the AI in the browser: only the result, without account or name
   'ki:result': (data: { mode: 'klassisch' | 'drei' | 'koop'; level: string; won: boolean; cards: number | null }, cb: CallbackFunction<null>) => void
   // moderation

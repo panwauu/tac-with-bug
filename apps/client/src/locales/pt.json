@@ -967,6 +967,11 @@
       "acceptRequest": "Aceitar pedido"
     }
   },
+  "Ignore": {
+    "hide": "Ocultar",
+    "show": "Mostrar de novo",
+    "explanation": "Você não vê mais as mensagens deste jogador, e ele não pode mais abrir um chat com você nem enviar um pedido de amizade."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Algo deu errado",

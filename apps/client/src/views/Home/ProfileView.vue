@@ -38,6 +38,10 @@
           :username="username"
         />
         <ReportButton :username="username" />
+        <IgnoreButton
+          v-if="isLoggedIn"
+          :username="username"
+        />
       </div>
     </div>
     <Tabs v-model:value="tabValueToName">
@@ -72,6 +76,7 @@ import Tab from 'primevue/tab'
 import type { MenuItem } from 'primevue/menuitem'
 import FriendButton from '@/components/FriendButton.vue'
 import ReportButton from '@/components/ReportButton.vue'
+import IgnoreButton from '@/components/IgnoreButton.vue'
 import ProfilePicture from '@/components/ProfilePicture.vue'
 import Sponsor from '@/components/SubscriptionTag.vue'
 import HofBadge from '@/components/icons/HofBadge.vue'

@@ -967,6 +967,11 @@
       "acceptRequest": "Hyväksy pyyntö"
     }
   },
+  "Ignore": {
+    "hide": "Piilota",
+    "show": "Näytä uudelleen",
+    "explanation": "Et enää näe tämän pelaajan viestejä, eikä hän voi aloittaa keskustelua kanssasi tai lähettää sinulle kaveripyyntöä."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Jokin meni vikaan",
