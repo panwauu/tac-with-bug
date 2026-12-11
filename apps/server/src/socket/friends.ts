@@ -7,6 +7,7 @@ import { addFriendshipRequest, confirmFriendshipRequest, cancelFriendship, getFr
 import { getSocketByUserID, isUserOnline } from './general'
 import { getEmailNotificationSettings } from '../services/settings'
 import { sendFriendRequestReminder } from '../communicationUtils/email'
+import { isIgnoredByAny } from '../services/ignore'
 
 async function updateFriendOfSocket(pgPool: pg.Pool, socketToUpdate: GeneralSocketS, userID?: number) {
   const friends = userID != null ? await getFriendships(pgPool, userID) : []
@@ -29,6 +30,7 @@ export function registerFriendsHandlers(pgPool: pg.Pool, socket: GeneralSocketS)
     try {
       const userToRequest = await getUser(pgPool, { username: username })
       if (userToRequest.isErr()) return callback({ status: 500, error: userToRequest.error })
+      if (await isIgnoredByAny(pgPool, [userToRequest.value.id], socket.data.userID)) return callback({ status: 400, error: 'IGNORED' })
 
       const userRequesting = await getUser(pgPool, { id: socket.data.userID })
       if (userRequesting.isErr()) return callback({ status: 500, error: userRequesting.error })

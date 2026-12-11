@@ -13,6 +13,8 @@ import {
   getBlockedUsers,
   getModerators,
   getOpenReports,
+  getRecentMessageContext,
+  getRecentMessages,
   getReportContext,
   getUserHistory,
   isModerator,
@@ -20,6 +22,19 @@ import {
   unblockUser,
 } from '../services/reports'
 import { nspGeneral } from './general'
+import { getUser } from '../services/user'
+import { getWaitingGames, removePlayer } from '../services/waiting'
+import { replaceBlockedPlayerByBot } from '../services/substitution'
+
+/** A block that keeps the user from playing: out of his waiting game, a bot takes his seat in running games. */
+export async function applyPlayBlock(pgPool: pg.Pool, userID: number) {
+  const user = await getUser(pgPool, { id: userID })
+  if (user.isOk()) {
+    const removed = await removePlayer(pgPool, user.value.username, userID)
+    if (removed.isOk()) nspGeneral.emit('waiting:getGames', await getWaitingGames(pgPool))
+  }
+  await replaceBlockedPlayerByBot(pgPool, userID)
+}
 
 async function getModerationStatus(pgPool: pg.Pool, userID: number | undefined): Promise<ModerationStatus> {
   if (userID == null || !(await isModerator(pgPool, userID))) return { moderator: false, admin: false, openReports: 0 }
@@ -109,14 +124,16 @@ export function registerModerationHandlers(pgPool: pg.Pool, socket: GeneralSocke
       days: Joi.number().integer().min(1).max(3650).required(),
       reason: Joi.string().min(1).max(200).required(),
       resetProfile: Joi.boolean().required(),
+      playBlocked: Joi.boolean().optional(),
     })
     const { error } = schema.validate(data)
     if (error != null) return cb({ status: 422, error })
 
     try {
-      const res = await blockUser(pgPool, socket.data.userID, data.username, data.days, data.reason, data.resetProfile)
+      const res = await blockUser(pgPool, socket.data.userID, data.username, data.days, data.reason, data.resetProfile, data.playBlocked === true)
       if (res.isErr()) return cb({ status: 400, error: res.error })
       setBlockedOnSockets(res.value, true)
+      if (data.playBlocked === true) await applyPlayBlock(pgPool, res.value)
       await updateModerators(pgPool)
       return cb({ status: 200, data: null })
     } catch (err) {
@@ -180,6 +197,39 @@ export function registerModerationHandlers(pgPool: pg.Pool, socket: GeneralSocke
       return cb({ status: 200, data: res.value })
     } catch (err) {
       logger.error('Error in moderation:reportContext', err)
+      return cb({ status: 500, error: err })
+    }
+  })
+
+  // Report without a message (from the profile): the last public and game chat messages of the reported user
+  socket.on('moderation:recentMessages', async (reportID, cb) => {
+    if (!(await onlyModerators(cb))) return
+    const { error } = Joi.number().integer().min(1).required().validate(reportID)
+    if (error != null) return cb({ status: 422, error })
+
+    try {
+      const res = await getRecentMessages(pgPool, reportID)
+      if (res.isErr()) return cb({ status: 400, error: res.error })
+      return cb({ status: 200, data: res.value })
+    } catch (err) {
+      logger.error('Error in moderation:recentMessages', err)
+      return cb({ status: 500, error: err })
+    }
+  })
+
+  // The chat around one of those messages
+  socket.on('moderation:recentMessageContext', async (data, cb) => {
+    if (!(await onlyModerators(cb))) return
+    const schema = Joi.object({ reportID: Joi.number().integer().min(1).required(), messageID: Joi.number().integer().min(1).required() })
+    const { error } = schema.validate(data)
+    if (error != null) return cb({ status: 422, error })
+
+    try {
+      const res = await getRecentMessageContext(pgPool, data.reportID, data.messageID)
+      if (res.isErr()) return cb({ status: 400, error: res.error })
+      return cb({ status: 200, data: res.value })
+    } catch (err) {
+      logger.error('Error in moderation:recentMessageContext', err)
       return cb({ status: 500, error: err })
     }
   })

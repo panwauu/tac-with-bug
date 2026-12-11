@@ -5,6 +5,7 @@ exports[`Platform PlayerStatistic Test Suite > Should return playerStats of exis
   "ballsInEnemy": 7,
   "ballsInOwnTeam": 8,
   "blockedByModerationUntil": null,
+  "blockedFromPlayingUntil": null,
   "cards": {
     "1": [
       25,

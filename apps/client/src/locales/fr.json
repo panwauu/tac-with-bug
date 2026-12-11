@@ -785,7 +785,11 @@
       "add": "Ajouter un émoji",
       "remove": "Retirer",
       "moveLeft": "Déplacer à gauche",
-      "reset": "Rétablir par défaut"
+      "reset": "Rétablir par défaut",
+      "edit": "Modifier la sélection",
+      "limit": "En partie, les {n} premiers emojis de ta liste apparaissent.",
+      "overLimit": "N'apparaît pas en partie, avance-le avec la flèche",
+      "full": "La barre est pleine. Retire un emoji pour en ajouter un nouveau."
     }
   },
   "Profile": {
@@ -963,6 +967,11 @@
       "acceptRequest": "Accepter la demande"
     }
   },
+  "Ignore": {
+    "hide": "Masquer",
+    "show": "Afficher à nouveau",
+    "explanation": "Tu ne vois plus les messages de ce joueur, et il ne peut plus t'écrire ni t'envoyer de demande d'ami."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Quelque chose s'est mal passé",
@@ -1083,7 +1092,23 @@
       "kanal": "Chat public « {name} »",
       "privat": "Chat privé : {leute}",
       "gruppe": "Chat de groupe « {name} » : {leute}"
-    }
+    },
+    "letzte": {
+      "zeigen": "Afficher les derniers messages",
+      "ausblenden": "Masquer les derniers messages",
+      "hinweis": "Chats publics et chats de partie des {tage} jours précédant le signalement, pas de chats privés.",
+      "leer": "Aucun message dans les chats publics et les chats de partie pendant cette période.",
+      "mehr": "Messages plus anciens non affichés",
+      "umfeld": "Afficher la conversation autour"
+    },
+    "you-are-play-blocked-message": "La modération t'a bloqué jusqu'au {0}, y compris pour jouer.",
+    "you-are-play-blocked-explanation": "Un modérateur t'a bloqué pour comportement offensant. D'ici là, tu ne peux ni lancer ni rejoindre de partie, ni prendre une place, ni écrire. Un bot a repris tes parties en cours.",
+    "he-is-play-blocked-message": "La modération a bloqué ce joueur jusqu'au {0}, y compris pour jouer.",
+    "play-blocked-summary": "Tu es bloqué pour jouer",
+    "auchSpielen": "Bloquer aussi pour jouer (un bot reprend les parties en cours)",
+    "spielenGesperrt": "aussi pour jouer",
+    "reason": "Raison : {0}",
+    "grundSichtbar": "Le joueur bloqué voit la raison. Écris-la de façon à ce qu'il puisse la lire."
   },
   "PlayerSearch": {
     "noResults": "Aucun joueur trouvé"

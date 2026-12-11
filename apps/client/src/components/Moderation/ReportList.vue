@@ -40,6 +40,21 @@
         :report-i-d="r.id"
         :username="username"
       />
+      <!-- Meldung aus dem Profil: die letzten öffentlichen Nachrichten und Partie-Chats des Spielers -->
+      <button
+        v-if="r.message == null"
+        type="button"
+        class="verlauf-knopf"
+        @click="umschalten(r.id)"
+      >
+        <i :class="offen.has(r.id) ? 'pi pi-chevron-up' : 'pi pi-comments'" />
+        {{ offen.has(r.id) ? t('Moderation.letzte.ausblenden') : t('Moderation.letzte.zeigen') }}
+      </button>
+      <RecentMessagesView
+        v-if="r.message == null && offen.has(r.id)"
+        :report-i-d="r.id"
+        :username="username"
+      />
     </li>
   </ul>
 </template>
@@ -50,6 +65,7 @@
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ReportContextView from './ReportContextView.vue'
+import RecentMessagesView from './RecentMessagesView.vue'
 import type { HandledReport, Report } from '@/../../server/src/sharedTypes/typesReports'
 
 defineProps<{ reports: (Report | HandledReport)[]; username: string }>()

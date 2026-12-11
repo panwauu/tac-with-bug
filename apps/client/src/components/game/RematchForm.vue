@@ -85,6 +85,10 @@ async function createRematch() {
   let summary = t('Game.Rematch.errorGeneralSummary')
   let detail = t('Game.Rematch.errorGeneralDetail')
   switch (res.error) {
+    case 'BlockedFromPlaying':
+      summary = t('Moderation.play-blocked-summary')
+      detail = t('Moderation.you-are-play-blocked-explanation')
+      break
     case 'PLAYER_ALREADY_IN_WAITING_GAME':
       summary = t('Game.Rematch.errorAlreadyInWaitingSummary')
       detail = t('Game.Rematch.errorAlreadyInWaitingDetail')
@@ -120,8 +124,10 @@ function removeBot(data: { gameID: number; playerIndex: number }) {
   socket.emitWithAck(5000, 'waiting:removeBot', data.gameID, data.playerIndex)
 }
 
-function setPlayerReady(gameID: number) {
-  socket.emitWithAck(5000, 'waiting:readyPlayer', { gameID: gameID })
+async function setPlayerReady(gameID: number) {
+  const res = await socket.emitWithAck(5000, 'waiting:readyPlayer', { gameID: gameID })
+  if (res?.error === 'BlockedFromPlaying')
+    toast.add({ severity: 'warn', summary: t('Moderation.play-blocked-summary'), detail: t('Moderation.you-are-play-blocked-explanation'), life: 6000 })
 }
 
 function setPlayerColor(usernameToChange: string, gameID: number, color: string, botIndex: number | null) {

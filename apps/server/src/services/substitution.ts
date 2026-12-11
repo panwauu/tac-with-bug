@@ -94,7 +94,7 @@ function playerShouldTrade(game: GameForPlay, playerIndexToSubstitute: number): 
   return (game.game.narrFlag.some((f) => f) && !game.game.narrFlag[playerIndexToSubstitute]) || (game.game.tradeFlag && game.game.tradedCards[playerIndexToSubstitute] == null)
 }
 
-export type StartSubstitutionError = 'SUBSTITUTION_NOT_ALLOWED' | GetUserErrors
+export type StartSubstitutionError = 'SUBSTITUTION_NOT_ALLOWED' | 'BlockedFromPlaying' | GetUserErrors
 export async function startSubstitution(
   pgPool: pg.Pool,
   game: GameForPlay,
@@ -105,6 +105,10 @@ export async function startSubstitution(
   const user = await getUser(pgPool, { id: substitutionPlayerID })
   if (user.isErr()) {
     return err(user.error)
+  }
+  // Taking a seat yourself is playing; asking for a bot in place of someone else is not
+  if (substitutionBotId === null && user.value.blockedFromPlayingUntil != null) {
+    return err('BlockedFromPlaying')
   }
 
   if (!checkSubstitutionConditions(game, playerIndexToSubstitute, substitutionPlayerID, substitutionBotId != null ? null : substitutionPlayerID, substitutionBotId)) {
@@ -185,6 +189,22 @@ export async function acceptSubstitution(pgPool: pg.Pool, game: GameForPlay, use
     game.substitution.acceptedByIndex.push(playerIndex)
   }
 
+  const substitutionOfPlayer = game.playerIDs.at(game.substitution.playerIndexToSubstitute) != null
+  const substitutionFullyAccepted =
+    game.substitution.acceptedByIndex.length >= game.playerIDs.slice(0, game.nPlayers).filter((id) => id != null).length - (substitutionOfPlayer ? 1 : 0)
+  if (substitutionFullyAccepted) {
+    game = await executeSubstitution(pgPool, game)
+  }
+
+  setSubstitution(game.id, game.substitution)
+  sendUpdatesOfGameToPlayers(game)
+  return ok(null)
+}
+
+/** Carries out the running substitution of the game: the substitute takes the seat, the statistic of the seat is
+ * archived, everyone is told. Used when all players agreed, and when a moderator keeps a player from playing. */
+async function executeSubstitution(pgPool: pg.Pool, game: GameForPlay): Promise<GameForPlay> {
+  if (game.substitution == null) return game
   const playerIndexToSubstitute = game.substitution.playerIndexToSubstitute
   const substitutionOfPlayer = game.playerIDs.at(playerIndexToSubstitute) != null
   const substitutionByPlayer = game.substitution.substitute.userID != null
@@ -193,70 +213,93 @@ export async function acceptSubstitution(pgPool: pg.Pool, game: GameForPlay, use
   // matter which seat he takes - and his archived slot is reused for the seat he takes over.
   const archivedStatisticIndexOfSubstitute = game.substitution.substitute.userID != null ? game.playerIDs.indexOf(game.substitution.substitute.userID) : -1
   const substituteResumesOwnStatistic = archivedStatisticIndexOfSubstitute >= game.nPlayers && archivedStatisticIndexOfSubstitute < game.game.statistic.length
-  const substitutionFullyAccepted =
-    game.substitution.acceptedByIndex.length >= game.playerIDs.slice(0, game.nPlayers).filter((id) => id != null).length - (substitutionOfPlayer ? 1 : 0)
-  if (substitutionFullyAccepted) {
-    const archivedStatisticIndex = substituteResumesOwnStatistic ? archivedStatisticIndexOfSubstitute : game.game.statistic.length
-    if (substituteResumesOwnStatistic) {
-      game.game.substitutedPlayerIndices[archivedStatisticIndex - game.nPlayers] = playerIndexToSubstitute
-    } else {
-      game.game.substitutedPlayerIndices.push(playerIndexToSubstitute)
-      game.game.statistic.push(initalizeStatistic(1)[0])
-    }
-
-    // The statistic played on the seat so far is archived and the seat continues with the statistic
-    // of the substitute - an empty one for a new substitute, his earlier one if he returns
-    ;[game.game.statistic[archivedStatisticIndex], game.game.statistic[playerIndexToSubstitute]] = [
-      game.game.statistic[playerIndexToSubstitute],
-      game.game.statistic[archivedStatisticIndex],
-    ]
-
-    const playerIndexMoves: { userID: number; playerIndex: number }[] = []
-    if (substitutionOfPlayer) {
-      playerIndexMoves.push({ userID: game.playerIDs[playerIndexToSubstitute] as number, playerIndex: archivedStatisticIndex })
-    } else {
-      // The bot keeps its entry at the index of its archived statistic, exactly as a replaced player keeps his
-      // users_to_games row there. Without it the finished game would no longer show that a bot ever played.
-      game.bots[archivedStatisticIndex] = game.bots[playerIndexToSubstitute]
-      game.bots[playerIndexToSubstitute] = null
-    }
-
-    if (substitutionByPlayer) {
-      playerIndexMoves.push({ userID: game.substitution.substitute.userID as number, playerIndex: playerIndexToSubstitute })
-    } else {
-      game.bots[playerIndexToSubstitute] = game.substitution.substitute.botID
-    }
-
-    await moveUsersToGameIndices(pgPool, game.id, playerIndexMoves)
-
-    getSocketByUserID(game.playerIDs[game.substitution.playerIndexToSubstitute] ?? -1)?.disconnect()
-    if (game.substitution.substitute.userID != null) {
-      const newSocket = getSocketByUserID(game.substitution.substitute.userID)
-      if (newSocket != null) {
-        newSocket.data.gamePlayer = game.substitution.playerIndexToSubstitute
-        newSocket.emit('substitution:changeGamePlayer', game.substitution.playerIndexToSubstitute)
-      }
-    }
-    for (const s of getSocketsInGame(nsp, game.id)) {
-      s.emit(
-        'toast:substitution-done',
-        game.substitution?.substitute?.username ?? game.substitution?.substitute?.botUsername ?? '',
-        game.players[game.substitution?.playerIndexToSubstitute ?? 0] ?? ''
-      )
-    }
-    await updateGame(pgPool, game.id, game.game.getJSON(), game.running, true, false, game.bots)
-
-    game.substitution = null
-    setSubstitution(game.id, null)
-    game = await getGame(pgPool, game.id)
-
-    // The players of a running game changed, so the list of running games changed too
-    emitRunningGamesUpdate(pgPool)
+  const archivedStatisticIndex = substituteResumesOwnStatistic ? archivedStatisticIndexOfSubstitute : game.game.statistic.length
+  if (substituteResumesOwnStatistic) {
+    game.game.substitutedPlayerIndices[archivedStatisticIndex - game.nPlayers] = playerIndexToSubstitute
+  } else {
+    game.game.substitutedPlayerIndices.push(playerIndexToSubstitute)
+    game.game.statistic.push(initalizeStatistic(1)[0])
   }
 
-  setSubstitution(game.id, game.substitution)
-  sendUpdatesOfGameToPlayers(game)
-  return ok(null)
+  // The statistic played on the seat so far is archived and the seat continues with the statistic
+  // of the substitute - an empty one for a new substitute, his earlier one if he returns
+  ;[game.game.statistic[archivedStatisticIndex], game.game.statistic[playerIndexToSubstitute]] = [
+    game.game.statistic[playerIndexToSubstitute],
+    game.game.statistic[archivedStatisticIndex],
+  ]
+
+  const playerIndexMoves: { userID: number; playerIndex: number }[] = []
+  if (substitutionOfPlayer) {
+    playerIndexMoves.push({ userID: game.playerIDs[playerIndexToSubstitute] as number, playerIndex: archivedStatisticIndex })
+  } else {
+    // The bot keeps its entry at the index of its archived statistic, exactly as a replaced player keeps his
+    // users_to_games row there. Without it the finished game would no longer show that a bot ever played.
+    game.bots[archivedStatisticIndex] = game.bots[playerIndexToSubstitute]
+    game.bots[playerIndexToSubstitute] = null
+  }
+
+  if (substitutionByPlayer) {
+    playerIndexMoves.push({ userID: game.substitution.substitute.userID as number, playerIndex: playerIndexToSubstitute })
+  } else {
+    game.bots[playerIndexToSubstitute] = game.substitution.substitute.botID
+  }
+
+  await moveUsersToGameIndices(pgPool, game.id, playerIndexMoves)
+
+  getSocketByUserID(game.playerIDs[game.substitution.playerIndexToSubstitute] ?? -1)?.disconnect()
+  if (game.substitution.substitute.userID != null) {
+    const newSocket = getSocketByUserID(game.substitution.substitute.userID)
+    if (newSocket != null) {
+      newSocket.data.gamePlayer = game.substitution.playerIndexToSubstitute
+      newSocket.emit('substitution:changeGamePlayer', game.substitution.playerIndexToSubstitute)
+    }
+  }
+  for (const s of getSocketsInGame(nsp, game.id)) {
+    s.emit(
+      'toast:substitution-done',
+      game.substitution?.substitute?.username ?? game.substitution?.substitute?.botUsername ?? '',
+      game.players[game.substitution?.playerIndexToSubstitute ?? 0] ?? ''
+    )
+  }
+  await updateGame(pgPool, game.id, game.game.getJSON(), game.running, true, false, game.bots)
+
+  game.substitution = null
+  setSubstitution(game.id, null)
+  game = await getGame(pgPool, game.id)
+
+  // The players of a running game changed, so the list of running games changed too
+  emitRunningGamesUpdate(pgPool)
+  return game
+}
+
+/** A moderator kept the user from playing: in each of his running games (not in tournaments, where substitution is
+ * not allowed) a bot takes his seat at once, without a vote. Returns the ids of the games that changed. */
+export async function replaceBlockedPlayerByBot(pgPool: pg.Pool, userID: number): Promise<number[]> {
+  const res = await pgPool.query<{ gameid: number }>(
+    `SELECT g.id AS gameid FROM games g JOIN users_to_games utg ON utg.gameid = g.id
+    WHERE g.running = TRUE AND utg.userid = $1 AND utg.player_index < g.n_players
+      AND g.public_tournament_id IS NULL AND g.private_tournament_id IS NULL;`,
+    [userID]
+  )
+  const changed: number[] = []
+  for (const { gameid } of res.rows) {
+    let game = await getGame(pgPool, gameid)
+    const playerIndex = game.playerIDs.indexOf(userID)
+    if (playerIndex < 0 || playerIndex >= game.nPlayers) continue
+    endSubstitutionIfRunning(game)
+    const botID = game.coop ? 30 : game.nPlayers === 6 ? 25 : 19
+    game.substitution = {
+      substitute: { userID: null, username: null, botID: validBotIds().includes(botID) ? botID : 3, botUsername: getBotName(game.id, playerIndex) },
+      playerIndexToSubstitute: playerIndex,
+      acceptedByIndex: [],
+      startDate: Date.now(),
+    }
+    game = await executeSubstitution(pgPool, game)
+    setSubstitution(game.id, null)
+    sendUpdatesOfGameToPlayers(game)
+    changed.push(gameid)
+  }
+  return changed
 }
 
 export type RejectSubstitutionError = 'NO_RUNNING_SUBSTITUTION' | 'PLAYER_NOT_IN_GAME_AND_NOT_SUBSTITUTION'

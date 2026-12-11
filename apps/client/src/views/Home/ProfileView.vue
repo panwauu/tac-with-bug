@@ -29,14 +29,19 @@
         <p class="registered">{{ t('Profile.registeredOn') }} {{ new Date(playerStats?.registered ?? 0).toLocaleDateString() }}</p>
         <BlockedByModerationMessage
           v-if="playerStats?.blockedByModerationUntil != null"
-          :blocked-by-moderation-until="playerStats.blockedByModerationUntil"
+          :blocked-by-moderation-until="playerStats.blockedFromPlayingUntil ?? playerStats.blockedByModerationUntil"
           :second-person="true"
+          :play-blocked="playerStats.blockedFromPlayingUntil != null"
         />
         <FriendButton
           v-if="isLoggedIn"
           :username="username"
         />
         <ReportButton :username="username" />
+        <IgnoreButton
+          v-if="isLoggedIn"
+          :username="username"
+        />
       </div>
     </div>
     <Tabs v-model:value="tabValueToName">
@@ -71,6 +76,7 @@ import Tab from 'primevue/tab'
 import type { MenuItem } from 'primevue/menuitem'
 import FriendButton from '@/components/FriendButton.vue'
 import ReportButton from '@/components/ReportButton.vue'
+import IgnoreButton from '@/components/IgnoreButton.vue'
 import ProfilePicture from '@/components/ProfilePicture.vue'
 import Sponsor from '@/components/SubscriptionTag.vue'
 import HofBadge from '@/components/icons/HofBadge.vue'

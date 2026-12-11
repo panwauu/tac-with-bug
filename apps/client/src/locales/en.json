@@ -785,7 +785,11 @@
       "add": "Add emoji",
       "remove": "Remove",
       "moveLeft": "Move left",
-      "reset": "Restore default"
+      "reset": "Restore default",
+      "edit": "Change selection",
+      "limit": "In a game, the first {n} emojis of your list appear.",
+      "overLimit": "Not shown in a game, move it forward with the arrow",
+      "full": "The bar is full. Remove an emoji to add a new one."
     }
   },
   "Profile": {
@@ -963,6 +967,11 @@
       "acceptRequest": "Accept request"
     }
   },
+  "Ignore": {
+    "hide": "Hide",
+    "show": "Show again",
+    "explanation": "You no longer see messages of this player, and they can no longer start a chat with you or send you a friend request."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Something went wrong",
@@ -1083,7 +1092,23 @@
       "kanal": "Public chat “{name}”",
       "privat": "Private chat: {leute}",
       "gruppe": "Group chat “{name}”: {leute}"
-    }
+    },
+    "letzte": {
+      "zeigen": "Show recent messages",
+      "ausblenden": "Hide recent messages",
+      "hinweis": "Public chats and game chats from the {tage} days before the report, no private chats.",
+      "leer": "No messages in public chats and game chats in that time.",
+      "mehr": "Older messages not shown",
+      "umfeld": "Show the chat around it"
+    },
+    "you-are-play-blocked-message": "The moderators have blocked you until {0}, including from playing.",
+    "you-are-play-blocked-explanation": "A moderator blocked you because of offensive behaviour. Until then you can't start or join games, take over seats or write messages. A bot took over your running games.",
+    "he-is-play-blocked-message": "The moderators have blocked this player until {0}, including from playing.",
+    "play-blocked-summary": "You are blocked from playing",
+    "auchSpielen": "Also block from playing (a bot takes over running games)",
+    "spielenGesperrt": "also from playing",
+    "reason": "Reason: {0}",
+    "grundSichtbar": "The blocked player sees the reason. Write it so he may read it."
   },
   "PlayerSearch": {
     "noResults": "No players found"

@@ -2,6 +2,8 @@ import type { ModerationStatus } from '../sharedTypes/typesReports'
 import { getUnauthenticatedSocket, getUsersWithSockets, UserWithSocket } from '../test/handleUserSockets'
 import { closeSockets } from '../test/handleSocket'
 import type { GeneralSocketC } from '../test/socket'
+import { createGame, getGame } from '../services/game'
+import { getUser } from '../services/user'
 
 describe('Moderation test suite via socket.io', () => {
   // UserA (index 0) is admin in the test database, the others are normal users
@@ -154,6 +156,108 @@ describe('Moderation test suite via socket.io', () => {
     expect(message.status).toBe(200)
   })
 
+  test('A block can also keep the user from playing: no waiting games, a bot takes over his running games', async () => {
+    const target = usersWithSockets[5]
+    const other = usersWithSockets[1]
+    const block = (playBlocked?: boolean) =>
+      usersWithSockets[0].socket.emitWithAck(5000, 'moderation:block', { username: target.username, days: 3, reason: 'Test', resetProfile: false, playBlocked })
+    const createWaiting = (i: UserWithSocket) => i.socket.emitWithAck(5000, 'waiting:createGame', { nPlayers: 4, nTeams: 2, meister: true, private: false })
+
+    // A block without the flag keeps the old behaviour: no chat, but playing is allowed
+    expect((await block()).status).toBe(200)
+    expect((await createWaiting(target)).status).toBe(200)
+    await target.socket.emitWithAck(5000, 'waiting:removePlayer', target.username)
+    await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:unblock', target.username)
+
+    // A running game of the target with a human partner and two bots, and a waiting game he sits in
+    const game = await createGame(
+      testServer.pgPool,
+      2,
+      [target.id, other.id, null, null],
+      [null, null, 19, 19],
+      true,
+      false,
+      ['red', 'blue', 'green', 'yellow'],
+      undefined,
+      undefined
+    )
+    expect((await createWaiting(target)).status).toBe(200)
+
+    expect((await block(true)).status).toBe(200)
+    // The blocked player himself gets the end of the block from playing and the reason
+    const blockedUser = await getUser(testServer.pgPool, { id: target.id })
+    expect(blockedUser.isOk() && blockedUser.value.blockedFromPlayingUntil).not.toBeNull()
+    expect(blockedUser.isOk() && blockedUser.value.blockedByModerationReason).toBe('Test')
+
+    // His seat went to a bot, his own entry moved outside of the seats, the human partner stays
+    const afterwards = await getGame(testServer.pgPool, game.id)
+    expect(afterwards.bots[0]).not.toBeNull()
+    expect(afterwards.playerIDs.slice(0, 4)).not.toContain(target.id)
+    expect(afterwards.playerIDs[1]).toBe(other.id)
+
+    // He left his waiting game and cannot open, join or take over seats
+    const waiting = await testServer.pgPool.query('SELECT 1 FROM waitinggames WHERE $1 IN (player0, player1, player2, player3, player4, player5);', [target.id])
+    expect(waiting.rowCount).toBe(0)
+    const created = await createWaiting(target)
+    expect(created.status).toBe(400)
+    expect(created.error).toBe('BlockedFromPlaying')
+
+    // Others play as before, and moderators see the kind of block
+    expect((await createWaiting(other)).status).toBe(200)
+    await other.socket.emitWithAck(5000, 'waiting:removePlayer', other.username)
+    const history = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:history', target.username)
+    expect(history.data?.blocks[0].playBlocked).toBe(true)
+    const blocked = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:blocked')
+    expect(blocked.data?.find((b) => b.username === target.username)?.playBlocked).toBe(true)
+
+    // After unblocking he can play again
+    await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:unblock', target.username)
+    expect((await createWaiting(target)).status).toBe(200)
+    await target.socket.emitWithAck(5000, 'waiting:removePlayer', target.username)
+    await testServer.pgPool.query('UPDATE games SET running = FALSE WHERE id = $1;', [game.id])
+  })
+
+  test('A player blocked from playing cannot get ready in a rematch that another player opened', async () => {
+    const target = usersWithSockets[5]
+    const other = usersWithSockets[1]
+    const game = await createGame(
+      testServer.pgPool,
+      2,
+      [target.id, other.id, null, null],
+      [null, null, 19, 19],
+      true,
+      false,
+      ['red', 'blue', 'green', 'yellow'],
+      undefined,
+      undefined
+    )
+    await testServer.pgPool.query('UPDATE games SET running = FALSE, rematch_open = TRUE WHERE id = $1;', [game.id])
+    const block = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:block', {
+      username: target.username,
+      days: 3,
+      reason: 'Test',
+      resetProfile: false,
+      playBlocked: true,
+    })
+    expect(block.status).toBe(200)
+
+    // The rematch seats every player of the finished game, the blocked one included
+    const rematch = await other.socket.emitWithAck(5000, 'waiting:createRematch', { gameID: game.id })
+    expect(rematch.ok).toBe(true)
+    const waiting = await testServer.pgPool.query<{ id: number }>('SELECT id FROM waitinggames WHERE $1 IN (player0, player1, player2, player3, player4, player5);', [target.id])
+    expect(waiting.rowCount).toBe(1)
+
+    // No game starts without him being ready, and he cannot get ready
+    const ready = await target.socket.emitWithAck(5000, 'waiting:readyPlayer', { gameID: waiting.rows[0].id })
+    expect(ready.status).toBe(400)
+    expect(ready.error).toBe('BlockedFromPlaying')
+    expect((await testServer.pgPool.query('SELECT 1 FROM waitinggames WHERE id = $1;', [waiting.rows[0].id])).rowCount).toBe(1)
+
+    await target.socket.emitWithAck(5000, 'waiting:removePlayer', target.username)
+    await other.socket.emitWithAck(5000, 'waiting:removePlayer', other.username)
+    await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:unblock', target.username)
+  })
+
   test('A chat message can be reported; the server stores a copy, but only of messages the reporter can see', async () => {
     const target = usersWithSockets[2]
     expect((await target.socket.emitWithAck(5000, 'channel:sendMessage', { channel: 'general', body: 'reported words' })).status).toBe(200)
@@ -264,6 +368,55 @@ describe('Moderation test suite via socket.io', () => {
     const reportID3 = reports3.data?.find((r) => r.username === target.username)?.reports[0].id ?? 0
     const context3 = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:reportContext', reportID3)
     expect(context3.error).toBe('MESSAGE_NOT_FOUND')
+    await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:dismiss', target.username)
+  })
+
+  test('For a report from the profile, moderators see the recent public and game chat messages, never private chats', async () => {
+    const target = usersWithSockets[3]
+    const reporter = usersWithSockets[5]
+    const inChannel = (channel: string, sender: number, body: string, daysAgo = 0) =>
+      testServer.pgPool.query<{ id: number }>(
+        'INSERT INTO channel_messages (channel, sender, body, created) VALUES ($1, $2, $3, NOW() - make_interval(days => $4)) RETURNING id;',
+        [channel, sender, body, daysAgo]
+      )
+    await inChannel('g-515151', target.id, 'too old', 20)
+    await inChannel('g-515151', reporter.id, 'question in game')
+    const inGame = await inChannel('g-515151', target.id, 'rude in game', 2)
+    await inChannel('w-77', target.id, 'rude in waiting room', 1)
+    await inChannel('general', target.id, 'rude in general')
+    const chat = await testServer.pgPool.query<{ id: number }>('INSERT INTO chats (group_chat) VALUES (FALSE) RETURNING id;')
+    await testServer.pgPool.query('INSERT INTO users_to_chats (userid, chatid) VALUES ($1, $2);', [target.id, chat.rows[0].id])
+    await testServer.pgPool.query('INSERT INTO chat_messages (sender, chatid, body) VALUES ($1, $2, $3);', [target.id, chat.rows[0].id, 'private words'])
+
+    // Reported from the profile: no message
+    const res = await reporter.socket.emitWithAck(5000, 'moderation:report', { username: target.username, category: 'chat', body: 'insults everybody' })
+    expect(res.status).toBe(200)
+    // Written after the report: not part of it
+    await inChannel('general', target.id, 'after the report')
+    const reports = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:reports')
+    const reportID = reports.data?.find((r) => r.username === target.username)?.reports[0].id ?? 0
+    expect(reportID).toBeGreaterThan(0)
+
+    expect((await reporter.socket.emitWithAck(5000, 'moderation:recentMessages', reportID)).status).toBe(403)
+    const recent = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:recentMessages', reportID)
+    expect(recent.status).toBe(200)
+    expect(recent.data?.messages.map((m) => m.body)).toEqual(['rude in general', 'rude in waiting room', 'rude in game'])
+    expect(recent.data?.messages.map((m) => m.place)).toEqual([{ type: 'channel', channel: 'general' }, { type: 'waiting' }, { type: 'game', gameID: 515151 }])
+    expect(recent.data?.more).toBe(false)
+
+    // The chat around one of them
+    const context = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:recentMessageContext', { reportID, messageID: inGame.rows[0].id })
+    expect(context.status).toBe(200)
+    expect(context.data?.messages.map((m) => [m.body, m.reported])).toEqual([
+      ['too old', false],
+      ['question in game', false],
+      ['rude in game', true],
+    ])
+    // Only messages of the reported user from that time can be opened
+    const other = await inChannel('g-515151', reporter.id, 'not his')
+    const refused = await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:recentMessageContext', { reportID, messageID: other.rows[0].id })
+    expect(refused.error).toBe('MESSAGE_NOT_FOUND')
+    expect((await reporter.socket.emitWithAck(5000, 'moderation:recentMessageContext', { reportID, messageID: inGame.rows[0].id })).status).toBe(403)
     await usersWithSockets[0].socket.emitWithAck(5000, 'moderation:dismiss', target.username)
   })
 

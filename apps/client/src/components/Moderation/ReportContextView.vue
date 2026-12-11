@@ -49,7 +49,8 @@ import { useI18n } from 'vue-i18n'
 import { injectStrict, SocketKey } from '@/services/injections'
 import type { ReportContext } from '@/../../server/src/sharedTypes/typesReports'
 
-const props = defineProps<{ reportID: number; username: string }>()
+// messageID: eine der letzten Nachrichten bei Meldungen aus dem Profil (RecentMessagesView)
+const props = defineProps<{ reportID: number; username: string; messageID?: number }>()
 const { t } = useI18n()
 const socket = injectStrict(SocketKey)
 
@@ -57,7 +58,10 @@ const laedt = ref(true)
 const kontext = ref<ReportContext | null>(null)
 
 onMounted(async () => {
-  const res = await socket.emitWithAck(5000, 'moderation:reportContext', props.reportID)
+  const res =
+    props.messageID != null
+      ? await socket.emitWithAck(5000, 'moderation:recentMessageContext', { reportID: props.reportID, messageID: props.messageID })
+      : await socket.emitWithAck(5000, 'moderation:reportContext', props.reportID)
   if (res.status === 200 && res.data != null) kontext.value = res.data
   laedt.value = false
 })

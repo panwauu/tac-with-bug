@@ -785,7 +785,11 @@
       "add": "Lägg till emoji",
       "remove": "Ta bort",
       "moveLeft": "Flytta åt vänster",
-      "reset": "Återställ standard"
+      "reset": "Återställ standard",
+      "edit": "Ändra urval",
+      "limit": "I en match visas de första {n} emojierna i din lista.",
+      "overLimit": "Visas inte i matchen, flytta fram den med pilen",
+      "full": "Raden är full. Ta bort en emoji för att lägga till en ny."
     }
   },
   "Profile": {
@@ -963,6 +967,11 @@
       "acceptRequest": "Acceptera förfrågan"
     }
   },
+  "Ignore": {
+    "hide": "Dölj",
+    "show": "Visa igen",
+    "explanation": "Du ser inte längre meddelanden från den här spelaren, och hen kan inte starta en chatt med dig eller skicka en vänförfrågan."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Något gick fel",
@@ -1083,7 +1092,23 @@
       "kanal": "Offentlig chatt ”{name}”",
       "privat": "Privat chatt: {leute}",
       "gruppe": "Gruppchatt ”{name}”: {leute}"
-    }
+    },
+    "letzte": {
+      "zeigen": "Visa senaste meddelanden",
+      "ausblenden": "Dölj senaste meddelanden",
+      "hinweis": "Offentliga chattar och spelchattar från de {tage} dagarna före anmälan, inga privata chattar.",
+      "leer": "Inga meddelanden i offentliga chattar eller spelchattar under den tiden.",
+      "mehr": "Äldre meddelanden visas inte",
+      "umfeld": "Visa chatten runt omkring"
+    },
+    "you-are-play-blocked-message": "Moderatorerna har spärrat dig till {0}, även från att spela.",
+    "you-are-play-blocked-explanation": "En moderator har spärrat dig på grund av stötande beteende. Fram till dess kan du inte starta eller gå med i partier, ta över platser eller skriva. En bot har tagit över dina pågående partier.",
+    "he-is-play-blocked-message": "Moderatorerna har spärrat den här spelaren till {0}, även från att spela.",
+    "play-blocked-summary": "Du är spärrad från att spela",
+    "auchSpielen": "Spärra även från att spela (en bot tar över pågående partier)",
+    "spielenGesperrt": "även från att spela",
+    "reason": "Anledning: {0}",
+    "grundSichtbar": "Den spärrade spelaren ser anledningen. Skriv den så att han får läsa den."
   },
   "PlayerSearch": {
     "noResults": "Inga spelare hittades"

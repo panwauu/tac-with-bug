@@ -68,6 +68,7 @@ export function registerWaitingHandlers(pgPool: pg.Pool, socket: GeneralSocketS)
 
     const user = await getUser(pgPool, { id: socket.data.userID })
     if (user.isErr()) return cb?.({ status: 500, error: user.error })
+    if (user.value.blockedFromPlayingUntil != null) return cb?.({ status: 400, error: 'BlockedFromPlaying' })
 
     const removeRes = await removePlayer(pgPool, user.value.username, socket.data.userID)
     if (removeRes.isErr()) return cb?.({ status: 500, error: removeRes.error })
@@ -111,6 +112,7 @@ export function registerWaitingHandlers(pgPool: pg.Pool, socket: GeneralSocketS)
 
     const user = await getUser(pgPool, { id: socket.data.userID })
     if (user.isErr()) return cb?.({ status: 500, error: user.error })
+    if (user.value.blockedFromPlayingUntil != null) return cb?.({ status: 400, error: 'BlockedFromPlaying' })
 
     await removePlayer(pgPool, user.value.username, socket.data.userID)
     await createWaitingGame(pgPool, data.nPlayers === 4 ? 4 : 6, data.nTeams === 1 ? 1 : data.nTeams === 2 ? 2 : 3, data.meister, data.private, socket.data.userID)
@@ -192,6 +194,12 @@ export function registerWaitingHandlers(pgPool: pg.Pool, socket: GeneralSocketS)
     const { error } = schema.validate(data)
     if (error != null) return cb?.({ status: 500, error })
 
+    // A rematch opened by another player seats everyone of the finished game, also a player who is blocked
+    // from playing. No game starts before every player is ready, so this is where he is stopped.
+    const user = await getUser(pgPool, { id: socket.data.userID })
+    if (user.isErr()) return cb?.({ status: 500, error: user.error })
+    if (user.value.blockedFromPlayingUntil != null) return cb?.({ status: 400, error: 'BlockedFromPlaying' })
+
     const game = await setPlayerReady(pgPool, data.gameID, socket.data.userID)
     if (game.isErr()) return cb?.({ status: 500, error: game.error })
 
@@ -245,6 +253,10 @@ export function registerWaitingHandlers(pgPool: pg.Pool, socket: GeneralSocketS)
     const schema = Joi.object({ gameID: Joi.number().required().integer().positive() })
     const { error } = schema.validate(data)
     if (error != null) return cb({ ok: false, error })
+
+    const user = await getUser(pgPool, { id: socket.data.userID })
+    if (user.isErr()) return cb({ ok: false, error: user.error })
+    if (user.value.blockedFromPlayingUntil != null) return cb({ ok: false, error: 'BlockedFromPlaying' })
 
     try {
       const game = await getGame(pgPool, data.gameID)

@@ -6,7 +6,7 @@ import type { GameForOverview, GetRunningGamesType } from '@repo/core/types'
 import type { RegisterTeam, PublicTournament, Team as TournamentTeam, PrivateTournament, TournamentTableData, LastTournamentWinners } from './typesTournament'
 import type { Friend } from './typesFriends'
 import type { ChatElement, ChatMessage, ChatMessagePage } from './chat'
-import type { BlockedUser, ModerationStatus, ReportCategory, ReportContext, ReportedMessageRef, ReportedUser, UserModerationHistory } from './typesReports'
+import type { BlockedUser, ModerationStatus, RecentMessages, ReportCategory, ReportContext, ReportedMessageRef, ReportedUser, UserModerationHistory } from './typesReports'
 
 export type AckData<T> = { status: number; error?: any; data?: T }
 export type CallbackFunction<T> = (data: AckData<T>) => void
@@ -99,18 +99,24 @@ export interface ClientToServerEvents extends Record<string, any> {
   'friends:ofUser': (username: string, cb: CallbackFunction<Friend[]>) => void
   'friends:isFriendOnline': (username: string, cb: CallbackFunction<boolean>) => void
 
+  // users that I hide (ignore.ts)
+  'ignore:list': (cb: CallbackFunction<string[]>) => void
+  'ignore:set': (data: { username: string; ignore: boolean }, cb: CallbackFunction<string[]>) => void
+
   // games against the AI in the browser: only the result, without account or name
   'ki:result': (data: { mode: 'klassisch' | 'drei' | 'koop'; level: string; won: boolean; cards: number | null }, cb: CallbackFunction<null>) => void
   // moderation
   'moderation:status': (cb: CallbackFunction<ModerationStatus>) => void
   'moderation:report': (data: { username: string; category: ReportCategory; body: string; message?: ReportedMessageRef }, cb: CallbackFunction<null>) => void
   'moderation:reports': (cb: CallbackFunction<ReportedUser[]>) => void
-  'moderation:block': (data: { username: string; days: number; reason: string; resetProfile: boolean }, cb: CallbackFunction<null>) => void
+  'moderation:block': (data: { username: string; days: number; reason: string; resetProfile: boolean; playBlocked?: boolean }, cb: CallbackFunction<null>) => void
   'moderation:unblock': (username: string, cb: CallbackFunction<null>) => void
   'moderation:dismiss': (username: string, cb: CallbackFunction<null>) => void
   'moderation:blocked': (cb: CallbackFunction<BlockedUser[]>) => void
   'moderation:history': (username: string, cb: CallbackFunction<UserModerationHistory>) => void
   'moderation:reportContext': (reportID: number, cb: CallbackFunction<ReportContext>) => void
+  'moderation:recentMessages': (reportID: number, cb: CallbackFunction<RecentMessages>) => void
+  'moderation:recentMessageContext': (data: { reportID: number; messageID: number }, cb: CallbackFunction<ReportContext>) => void
   'moderation:moderators': (cb: CallbackFunction<string[]>) => void
   'moderation:setModerator': (data: { username: string; moderator: boolean }, cb: CallbackFunction<string[]>) => void
 }

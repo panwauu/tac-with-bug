@@ -785,7 +785,11 @@
       "add": "Añadir emoji",
       "remove": "Quitar",
       "moveLeft": "Mover a la izquierda",
-      "reset": "Restablecer"
+      "reset": "Restablecer",
+      "edit": "Cambiar selección",
+      "limit": "En la partida aparecen los primeros {n} emojis de tu lista.",
+      "overLimit": "No aparece en la partida, muévelo hacia delante con la flecha",
+      "full": "La barra está llena. Quita un emoji para añadir uno nuevo."
     }
   },
   "Profile": {
@@ -963,6 +967,11 @@
       "acceptRequest": "Aceptar solicitud"
     }
   },
+  "Ignore": {
+    "hide": "Ocultar",
+    "show": "Mostrar de nuevo",
+    "explanation": "Ya no ves los mensajes de este jugador, y no puede abrirte un chat ni enviarte una solicitud de amistad."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Algo ha salido mal",
@@ -1083,7 +1092,23 @@
       "kanal": "Chat público «{name}»",
       "privat": "Chat privado: {leute}",
       "gruppe": "Chat de grupo «{name}»: {leute}"
-    }
+    },
+    "letzte": {
+      "zeigen": "Mostrar últimos mensajes",
+      "ausblenden": "Ocultar últimos mensajes",
+      "hinweis": "Chats públicos y chats de partida de los {tage} días antes del reporte, sin chats privados.",
+      "leer": "No hay mensajes en chats públicos ni de partida en ese tiempo.",
+      "mehr": "Mensajes más antiguos no mostrados",
+      "umfeld": "Mostrar el chat alrededor"
+    },
+    "you-are-play-blocked-message": "La moderación te ha bloqueado hasta el {0}, también para jugar.",
+    "you-are-play-blocked-explanation": "Un moderador te ha bloqueado por comportamiento ofensivo. Hasta entonces no puedes empezar ni unirte a partidas, ocupar puestos ni escribir. Un bot ha tomado tus partidas en curso.",
+    "he-is-play-blocked-message": "La moderación ha bloqueado a este jugador hasta el {0}, también para jugar.",
+    "play-blocked-summary": "Tienes prohibido jugar",
+    "auchSpielen": "Bloquear también para jugar (un bot toma las partidas en curso)",
+    "spielenGesperrt": "también para jugar",
+    "reason": "Motivo: {0}",
+    "grundSichtbar": "El jugador bloqueado ve el motivo. Escríbelo de forma que pueda leerlo."
   },
   "PlayerSearch": {
     "noResults": "No se encontraron jugadores"
