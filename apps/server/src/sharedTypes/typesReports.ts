@@ -40,6 +40,23 @@ export interface ReportContext {
   moreAfter: boolean
 }
 
+/** A public or game chat message of a reported user (moderation:recentMessages) */
+export interface RecentMessage {
+  id: number
+  place: ReportContextPlace
+  body: string
+  created: string
+}
+
+/** The last public and game chat messages of a reported user before the report, for reports without a message */
+export interface RecentMessages {
+  messages: RecentMessage[]
+  /** There are more messages in that time than shown */
+  more: boolean
+  /** Start of the time searched */
+  since: string
+}
+
 /** A user with open reports, as the moderation page shows it */
 export interface ReportedUser {
   username: string

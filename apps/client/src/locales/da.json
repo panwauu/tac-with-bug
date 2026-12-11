@@ -1093,6 +1093,14 @@
       "privat": "Privat chat: {leute}",
       "gruppe": "Gruppechat »{name}«: {leute}"
     },
+    "letzte": {
+      "zeigen": "Vis seneste beskeder",
+      "ausblenden": "Skjul seneste beskeder",
+      "hinweis": "Offentlige chats og spilchats fra de {tage} dage før anmeldelsen, ingen private chats.",
+      "leer": "Ingen beskeder i offentlige chats eller spilchats i den periode.",
+      "mehr": "Ældre beskeder vises ikke",
+      "umfeld": "Vis chatten omkring"
+    },
     "you-are-play-blocked-message": "Moderatorerne har spærret dig indtil {0}, også fra at spille.",
     "you-are-play-blocked-explanation": "En moderator har spærret dig på grund af stødende opførsel. Indtil da kan du ikke starte eller deltage i spil, overtage pladser eller skrive. En bot har overtaget dine igangværende spil.",
     "he-is-play-blocked-message": "Moderatorerne har spærret denne spiller indtil {0}, også fra at spille.",

@@ -1093,6 +1093,14 @@
       "privat": "Chat privé : {leute}",
       "gruppe": "Chat de groupe « {name} » : {leute}"
     },
+    "letzte": {
+      "zeigen": "Afficher les derniers messages",
+      "ausblenden": "Masquer les derniers messages",
+      "hinweis": "Chats publics et chats de partie des {tage} jours précédant le signalement, pas de chats privés.",
+      "leer": "Aucun message dans les chats publics et les chats de partie pendant cette période.",
+      "mehr": "Messages plus anciens non affichés",
+      "umfeld": "Afficher la conversation autour"
+    },
     "you-are-play-blocked-message": "La modération t'a bloqué jusqu'au {0}, y compris pour jouer.",
     "you-are-play-blocked-explanation": "Un modérateur t'a bloqué pour comportement offensant. D'ici là, tu ne peux ni lancer ni rejoindre de partie, ni prendre une place, ni écrire. Un bot a repris tes parties en cours.",
     "he-is-play-blocked-message": "La modération a bloqué ce joueur jusqu'au {0}, y compris pour jouer.",

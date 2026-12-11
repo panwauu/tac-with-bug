@@ -13,6 +13,8 @@ import {
   getBlockedUsers,
   getModerators,
   getOpenReports,
+  getRecentMessageContext,
+  getRecentMessages,
   getReportContext,
   getUserHistory,
   isModerator,
@@ -195,6 +197,39 @@ export function registerModerationHandlers(pgPool: pg.Pool, socket: GeneralSocke
       return cb({ status: 200, data: res.value })
     } catch (err) {
       logger.error('Error in moderation:reportContext', err)
+      return cb({ status: 500, error: err })
+    }
+  })
+
+  // Report without a message (from the profile): the last public and game chat messages of the reported user
+  socket.on('moderation:recentMessages', async (reportID, cb) => {
+    if (!(await onlyModerators(cb))) return
+    const { error } = Joi.number().integer().min(1).required().validate(reportID)
+    if (error != null) return cb({ status: 422, error })
+
+    try {
+      const res = await getRecentMessages(pgPool, reportID)
+      if (res.isErr()) return cb({ status: 400, error: res.error })
+      return cb({ status: 200, data: res.value })
+    } catch (err) {
+      logger.error('Error in moderation:recentMessages', err)
+      return cb({ status: 500, error: err })
+    }
+  })
+
+  // The chat around one of those messages
+  socket.on('moderation:recentMessageContext', async (data, cb) => {
+    if (!(await onlyModerators(cb))) return
+    const schema = Joi.object({ reportID: Joi.number().integer().min(1).required(), messageID: Joi.number().integer().min(1).required() })
+    const { error } = schema.validate(data)
+    if (error != null) return cb({ status: 422, error })
+
+    try {
+      const res = await getRecentMessageContext(pgPool, data.reportID, data.messageID)
+      if (res.isErr()) return cb({ status: 400, error: res.error })
+      return cb({ status: 200, data: res.value })
+    } catch (err) {
+      logger.error('Error in moderation:recentMessageContext', err)
       return cb({ status: 500, error: err })
     }
   })

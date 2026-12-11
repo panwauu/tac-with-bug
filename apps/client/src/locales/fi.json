@@ -1093,6 +1093,14 @@
       "privat": "Yksityinen chat: {leute}",
       "gruppe": "Ryhmächat ”{name}”: {leute}"
     },
+    "letzte": {
+      "zeigen": "Näytä viimeisimmät viestit",
+      "ausblenden": "Piilota viimeisimmät viestit",
+      "hinweis": "Julkiset keskustelut ja pelien keskustelut ilmoitusta edeltäneiltä {tage} päivältä, ei yksityisiä keskusteluja.",
+      "leer": "Ei viestejä julkisissa keskusteluissa tai pelien keskusteluissa sinä aikana.",
+      "mehr": "Vanhempia viestejä ei näytetä",
+      "umfeld": "Näytä keskustelu ympäriltä"
+    },
     "you-are-play-blocked-message": "Moderaattorit ovat estäneet sinut {0} asti, myös pelaamisen.",
     "you-are-play-blocked-explanation": "Moderaattori esti sinut loukkaavan käytöksen vuoksi. Siihen asti et voi aloittaa pelejä tai liittyä niihin, ottaa paikkoja etkä kirjoittaa. Botti otti käynnissä olevat pelisi.",
     "he-is-play-blocked-message": "Moderaattorit ovat estäneet tämän pelaajan {0} asti, myös pelaamisen.",
