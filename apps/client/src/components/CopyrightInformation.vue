@@ -9,6 +9,25 @@
       TAC Verlag grants you the right to use them for testing and development purposes only, but not to use them in production (commercially or non-commercially).
     </p>
     <p>The TAC name and logo are trademarks of TAC Verlag, and may not be used without the prior written permission of TAC Verlag.</p>
+    <p>
+      TAC Verlag explains on its own page which digital adaptations of TAC are permitted:
+      <br />
+      <a
+        href="https://shop.spiel-tac.de/TAC-and-Digital-Adaptations"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        TAC and Digital Adaptations
+      </a>
+      <br />
+      <a
+        href="https://shop.spiel-tac.de/Digitale-Umsetzung-von-TAC"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Digitale Umsetzung von TAC (Deutsch)
+      </a>
+    </p>
 
     <p>Third-party copyright in this distribution is noted where applicable.</p>
 
