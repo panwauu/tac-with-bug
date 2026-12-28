@@ -34,7 +34,7 @@
     "@dicebear/core": "^11.0.0",
     "@dicebear/styles": "^11.0.0",
     "@repo/core": "*",
-    "axios": "^1.8.4",
+    "axios": "^1.23.0",
     "bcrypt": "^6.0.0",
     "cli-progress": "^3.12.0",
     "compression": "^1.8.0",
