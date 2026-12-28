@@ -2,6 +2,12 @@
   <div>
     <div>{{ t('Settings.InGameEmojis.explanation') }}</div>
     <div
+      v-if="darf"
+      class="emojiGrenze"
+    >
+      {{ t('Settings.InGameEmojis.limit', { n: MAX_EMOJIS }) }}
+    </div>
+    <div
       v-if="!darf"
       class="emojiHinweis"
     >
@@ -16,7 +22,9 @@
       <div
         v-for="(emoji, i) in liste"
         :key="`SettingsEmoji${i}`"
+        v-tooltip.top="{ value: t('Settings.InGameEmojis.overLimit'), disabled: !darf || i < MAX_EMOJIS }"
         class="emojiContainer"
+        :class="{ ausserhalb: darf && i >= MAX_EMOJIS }"
       >
         <Button
           v-if="darf"
@@ -65,6 +73,12 @@
         @click="eigeneEmojis = [...STANDARD_EMOJIS]"
       />
     </InputGroup>
+    <div
+      v-if="darf && eigeneEmojis.length >= MAX_EMOJIS"
+      class="emojiGrenze"
+    >
+      {{ t('Settings.InGameEmojis.full') }}
+    </div>
   </div>
 </template>
 
@@ -136,5 +150,14 @@ function tausche(i: number, richtung: number) {
 }
 .emojiNeu {
   margin-top: 0.75rem;
+}
+.emojiGrenze {
+  margin-top: 0.5rem;
+  font-size: small;
+  opacity: 0.8;
+}
+/* Erscheint nicht im Spiel: nur die ersten MAX_EMOJIS stehen in der Leiste */
+.ausserhalb .emoji {
+  opacity: 0.35;
 }
 </style>

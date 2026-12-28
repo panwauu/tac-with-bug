@@ -46,6 +46,15 @@ ALTER TABLE
 ADD
   FOREIGN KEY (currentsubscription) REFERENCES subscriptions(id);
 
+-- A user hides another user: the clients hide the messages of the ignored user, who can no longer start a chat
+-- with, add to a chat or send a friend request to the user who ignores him.
+CREATE TABLE user_ignores (
+  userid INT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  ignoreduserid INT NOT NULL REFERENCES users (id) ON DELETE CASCADE CHECK (ignoreduserid <> userid),
+  created timestamptz NOT NULL DEFAULT current_timestamp,
+  PRIMARY KEY (userid, ignoreduserid)
+);
+
 CREATE TABLE friendships(
   userid1 int NOT NULL REFERENCES users (id),
   userid2 int NOT NULL REFERENCES users (id) CHECK(userid1 < userid2),
@@ -703,6 +712,9 @@ CREATE TABLE moderation (
   email varchar(255),
   blockeduntil timestamptz NOT NULL,
   reason varchar(200),
+  -- TRUE: the user may not play either (no waiting games, rematches or taking a seat; running games go to a bot),
+  -- FALSE: only chat, friend requests, profile and tournaments are blocked
+  play_blocked BOOLEAN NOT NULL DEFAULT FALSE,
   created timestamptz NOT NULL DEFAULT current_timestamp
 );
 

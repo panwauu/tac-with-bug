@@ -134,14 +134,15 @@ function gewonnen(d: AiData): boolean {
 /**
  * Was die App ueber die Karten weiss, aus dem, was AiData hergibt.
  * Handgroessen: alle bekamen gleich viele Karten; wer seit dem Geben schon
- * vor mir dran war, hat eine weniger.
+ * vor mir dran war, hat eine weniger. Den ersten Zug hat `dealingPlayer`
+ * selbst (checkCardsAndDeal), und solange getauscht wird, war noch niemand dran.
  */
 export function kartenlage(data: AiData): Kartenlage {
   const n = data.nPlayers
   const meine = data.cardsWithMoves.length
-  const beginn = (data.dealingPlayer + 1) % n
+  const beginn = data.dealingPlayer
   const handGroessen = Array.from({ length: n }, (_, p) => {
-    if (p === 0) return meine
+    if (p === 0 || data.tradeFlag) return meine
     const schonDran = (p - beginn + n) % n < (0 - beginn + n) % n
     return schonDran ? meine - 1 : meine
   })

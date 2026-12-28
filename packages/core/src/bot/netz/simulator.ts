@@ -475,7 +475,7 @@ export function sicht(game: Game, sitz: number): AiData {
 /**
  * Spiel fuer die Tauschwahl wie `determinizeForTrade` der App: meine Karte
  * `karte` liegt schon beim Partner, der Rest ist zufaellig verteilt. Es zieht,
- * wer die Runde beginnt.
+ * wer die Runde beginnt (`dealingPlayer`).
  */
 export function spielNachTausch(d: AiData, karte: number): Game | null {
   const meine = d.cardsWithMoves.map((c) => c.title)
@@ -493,8 +493,7 @@ export function spielNachTausch(d: AiData, karte: number): Game | null {
     haende.push(p === partner ? [geben, ...h] : h)
   }
   pool.length -= pool.length % d.nPlayers
-  const beginner = (d.dealingPlayer + 1) % d.nPlayers
-  return baueSpiel(d, haende, pool.length > 0 ? pool : createCardDeck(d.nPlayers, d.meisterVersion), beginner)
+  return baueSpiel(d, haende, pool.length > 0 ? pool : createCardDeck(d.nPlayers, d.meisterVersion), d.dealingPlayer)
 }
 
 /**

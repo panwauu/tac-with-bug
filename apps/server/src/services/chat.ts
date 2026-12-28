@@ -98,11 +98,15 @@ export async function insertChatMessage(pgPool: pg.Pool, senderUserId: number, c
     return err('SENDER_IS_NOT_PART_OF_CHAT')
   }
 
+  // Members who hide the sender (user_ignores) get no unread entry: their client does not show the message, so it
+  // must not raise the unread counter or the reminder mail either (notifyUsersOfMissedMessages).
   const query = `WITH
     inserted_message (id) AS ( INSERT INTO chat_messages (sender, chatid, body) VALUES ($1, $2, $3) RETURNING id ),
     users_with_unread (users_to_chats_id) AS (
-      INSERT INTO chat_messages_unread (users_to_chats_id, messageid) SELECT id as users_to_chats_id, (SELECT id FROM inserted_message) as messageid FROM users_to_chats 
-      WHERE userid != $1 AND chatid = $2 RETURNING users_to_chats_id
+      INSERT INTO chat_messages_unread (users_to_chats_id, messageid) SELECT id as users_to_chats_id, (SELECT id FROM inserted_message) as messageid FROM users_to_chats
+      WHERE userid != $1 AND chatid = $2
+        AND NOT EXISTS (SELECT 1 FROM user_ignores WHERE user_ignores.userid = users_to_chats.userid AND user_ignores.ignoreduserid = $1)
+      RETURNING users_to_chats_id
     )
     SELECT userid FROM users_with_unread JOIN users_to_chats ON users_to_chats.id = users_with_unread.users_to_chats_id;`
   const res = await pgPool.query<{ userid: number }>(query, [senderUserId, chatid, body])

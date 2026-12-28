@@ -121,6 +121,9 @@ against the live site. So:
 
 A version bump alone does **not** deploy anything.
 
+The full release runbook, including the database migration, is in
+[deploy.md](./deploy.md).
+
 ## Checklist before committing
 
 ```shell

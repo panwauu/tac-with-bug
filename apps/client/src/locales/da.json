@@ -785,7 +785,11 @@
       "add": "Tilføj emoji",
       "remove": "Fjern",
       "moveLeft": "Flyt til venstre",
-      "reset": "Gendan standard"
+      "reset": "Gendan standard",
+      "edit": "Skift udvalg",
+      "limit": "I et spil vises de første {n} emojis på din liste.",
+      "overLimit": "Vises ikke i spillet, flyt den frem med pilen",
+      "full": "Bjælken er fuld. Fjern en emoji for at tilføje en ny."
     }
   },
   "Profile": {
@@ -963,6 +967,11 @@
       "acceptRequest": "Acceptér anmodning"
     }
   },
+  "Ignore": {
+    "hide": "Skjul",
+    "show": "Vis igen",
+    "explanation": "Du ser ikke længere beskeder fra denne spiller, og vedkommende kan ikke starte en chat med dig eller sende dig en venneanmodning."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Noget gik galt",
@@ -1083,7 +1092,23 @@
       "kanal": "Offentlig chat »{name}«",
       "privat": "Privat chat: {leute}",
       "gruppe": "Gruppechat »{name}«: {leute}"
-    }
+    },
+    "letzte": {
+      "zeigen": "Vis seneste beskeder",
+      "ausblenden": "Skjul seneste beskeder",
+      "hinweis": "Offentlige chats og spilchats fra de {tage} dage før anmeldelsen, ingen private chats.",
+      "leer": "Ingen beskeder i offentlige chats eller spilchats i den periode.",
+      "mehr": "Ældre beskeder vises ikke",
+      "umfeld": "Vis chatten omkring"
+    },
+    "you-are-play-blocked-message": "Moderatorerne har spærret dig indtil {0}, også fra at spille.",
+    "you-are-play-blocked-explanation": "En moderator har spærret dig på grund af stødende opførsel. Indtil da kan du ikke starte eller deltage i spil, overtage pladser eller skrive. En bot har overtaget dine igangværende spil.",
+    "he-is-play-blocked-message": "Moderatorerne har spærret denne spiller indtil {0}, også fra at spille.",
+    "play-blocked-summary": "Du er spærret fra at spille",
+    "auchSpielen": "Spær også fra at spille (en bot overtager igangværende spil)",
+    "spielenGesperrt": "også fra at spille",
+    "reason": "Grund: {0}",
+    "grundSichtbar": "Den spærrede spiller ser grunden. Skriv den, så han må læse den."
   },
   "PlayerSearch": {
     "noResults": "Ingen spillere fundet"

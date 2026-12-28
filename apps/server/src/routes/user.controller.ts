@@ -103,6 +103,8 @@ export class UserController extends Controller {
     gameDefaultPositions: number[]
     admin: boolean
     blockedByModerationUntil: string | null
+    blockedFromPlayingUntil: string | null
+    blockedByModerationReason: string | null
     colorScheme: 'light' | 'dark' | 'system'
   }> {
     const user = await getUser(request.app.locals.sqlClient, { username: userToLogin.username })
@@ -139,6 +141,8 @@ export class UserController extends Controller {
       gameDefaultPositions: user.value.gameDefaultPositions,
       admin: user.value.admin,
       blockedByModerationUntil: user.value.blockedByModerationUntil,
+      blockedFromPlayingUntil: user.value.blockedFromPlayingUntil,
+      blockedByModerationReason: user.value.blockedByModerationReason,
       colorScheme: colorScheme,
     }
   }

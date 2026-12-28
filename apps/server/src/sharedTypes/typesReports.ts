@@ -40,6 +40,23 @@ export interface ReportContext {
   moreAfter: boolean
 }
 
+/** A public or game chat message of a reported user (moderation:recentMessages) */
+export interface RecentMessage {
+  id: number
+  place: ReportContextPlace
+  body: string
+  created: string
+}
+
+/** The last public and game chat messages of a reported user before the report, for reports without a message */
+export interface RecentMessages {
+  messages: RecentMessage[]
+  /** There are more messages in that time than shown */
+  more: boolean
+  /** Start of the time searched */
+  since: string
+}
+
 /** A user with open reports, as the moderation page shows it */
 export interface ReportedUser {
   username: string
@@ -60,6 +77,8 @@ export interface ModerationBlock {
   blockedUntil: string
   reason: string | null
   moderator: string | null
+  /** The block also keeps the user from playing */
+  playBlocked: boolean
 }
 
 /** Everything the moderation knows about one user: current block, all blocks and all reports */
@@ -76,6 +95,8 @@ export interface BlockedUser {
   blockedUntil: string
   reason: string | null
   moderator: string | null
+  /** The block also keeps the user from playing */
+  playBlocked: boolean
 }
 
 export interface ModerationStatus {

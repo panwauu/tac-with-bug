@@ -87,6 +87,10 @@
       nur in Chats, in denen die meldende Person selbst Mitglied ist.
     </p>
     <p>
+      Wird ein Spieler ohne bestimmte Nachricht gemeldet, zum Beispiel über sein Profil, sehen Moderatoren seine letzten Nachrichten in öffentlichen Kanälen, Warteräumen und
+      Partie-Chats aus den 14 Tagen vor der Meldung (höchstens 30) und auf Wunsch den Verlauf um jede davon. Private Chats und Gruppenchats gehören nicht dazu.
+    </p>
+    <p>
       Moderatoren können Spieler befristet sperren. Für eine Sperre speichern wir Konto, E-Mail-Adresse, Grund, Dauer und den Moderator. Die E-Mail-Adresse speichern wir,
       damit eine Sperre nicht durch ein neues Konto mit derselben Adresse umgangen werden kann.
     </p>

@@ -785,7 +785,11 @@
       "add": "Emoji hinzufügen",
       "remove": "Entfernen",
       "moveLeft": "Nach links",
-      "reset": "Standard wiederherstellen"
+      "reset": "Standard wiederherstellen",
+      "edit": "Auswahl ändern",
+      "limit": "Im Spiel erscheinen die ersten {n} Emojis deiner Liste.",
+      "overLimit": "Erscheint nicht im Spiel, hol es mit dem Pfeil nach vorne",
+      "full": "Die Leiste ist voll. Entferne ein Emoji, um ein neues hinzuzufügen."
     }
   },
   "Profile": {
@@ -963,6 +967,11 @@
       "acceptRequest": "Anfrage annehmen"
     }
   },
+  "Ignore": {
+    "hide": "Ausblenden",
+    "show": "Wieder einblenden",
+    "explanation": "Du siehst keine Nachrichten dieses Spielers mehr, und er kann dir keinen Chat und keine Freundschaftsanfrage schicken."
+  },
   "Toast": {
     "GenericError": {
       "summary": "Da ist etwas schiefgegangen",
@@ -1083,7 +1092,23 @@
       "kanal": "Öffentlicher Chat „{name}“",
       "privat": "Privater Chat: {leute}",
       "gruppe": "Gruppenchat „{name}“: {leute}"
-    }
+    },
+    "letzte": {
+      "zeigen": "Letzte Nachrichten zeigen",
+      "ausblenden": "Letzte Nachrichten ausblenden",
+      "hinweis": "Öffentliche Chats und Partie-Chats aus den {tage} Tagen vor der Meldung, keine privaten Chats.",
+      "leer": "Keine Nachrichten in öffentlichen Chats und Partie-Chats in dieser Zeit.",
+      "mehr": "Ältere Nachrichten nicht gezeigt",
+      "umfeld": "Chat darum zeigen"
+    },
+    "you-are-play-blocked-message": "Du wurdest von der Moderation bis zum {0} gesperrt, auch vom Spielen.",
+    "you-are-play-blocked-explanation": "Du wurdest von einem Moderator wegen anstößigen Verhaltens gesperrt. Bis dahin kannst du keine Partien starten oder beitreten, keine Plätze übernehmen und nicht schreiben. Laufende Partien hat ein Bot übernommen.",
+    "he-is-play-blocked-message": "Dieser Spieler wurde von der Moderation bis zum {0} gesperrt, auch vom Spielen.",
+    "play-blocked-summary": "Du bist vom Spielen gesperrt",
+    "auchSpielen": "Auch vom Spielen sperren (laufende Partien übernimmt ein Bot)",
+    "spielenGesperrt": "auch vom Spielen",
+    "reason": "Grund: {0}",
+    "grundSichtbar": "Der gesperrte Spieler sieht den Grund. Schreib ihn so, dass er ihn lesen darf."
   },
   "PlayerSearch": {
     "noResults": "Keine Spieler gefunden"

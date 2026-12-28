@@ -34,6 +34,7 @@ export interface PlayerFrontendStatistic {
   userDescription: string
   registered: string
   blockedByModerationUntil: string | null
+  blockedFromPlayingUntil: string | null
   coopBest4: number | null
   coopBest6: number | null
   coopWorst4: number | null
