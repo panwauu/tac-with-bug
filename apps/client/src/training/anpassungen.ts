@@ -227,25 +227,6 @@ export const anpassungen: Record<string, Felder> = {
   s_m05: {
     aendere: (u) => ({ kugelnVorher: u.kugelnVorher?.map((k) => (k.sitz === 3 && k.ort === 'ring' ? { ...k, pos: 47 } : k)) ?? null }),
   },
-  // Eine 2 als Ablenkung: sie bringt Schwarz auf Feld 47, das liegt nicht auf Rots Weg ins Haus.
-  s_f05b: {
-    karten: ['5', '2', '9', '12'],
-    tipp: {
-      de: 'Rot steht auf Feld 51, drei Felder vor seinem Startfeld. Mit der 4 rückwärts käme Rot direkt ins Haus. Spiele die 5 (45 → 50), um dich direkt hinter Rot zu stellen. So blockierst du die -4! Die 2 hilft nicht: Auf Feld 47 stehst du nicht zwischen Rot und seinem Haus.',
-      en: "Red is on field 51, three fields before its start field. With the 4 backward, Red would go straight into the home. Play the 5 (45 → 50) to position yourself right behind Red. That blocks the -4! The 2 doesn't help: On field 47 you are not between Red and its home.",
-      ru: 'Красный на поле 51, за три поля до своего стартового поля. С 4 назад Красный зашёл бы прямо в дом. Сыграй 5 (45 → 50), чтобы встать прямо за Красным. Так ты перекроешь -4! Двойка не поможет: на поле 47 ты не стоишь между Красным и его домом.',
-      fr: "Rouge est sur la case 51, trois cases avant sa case de départ. Avec le 4 en arrière, Rouge irait directement dans la maison. Joue le 5 (45 → 50) pour te placer juste derrière Rouge. Tu bloques ainsi le −4 ! Le 2 n'aide pas : sur la case 47, tu n'es pas entre Rouge et sa maison.",
-      es: 'Rojo está en la casilla 51, tres casillas antes de su casilla de salida. Con el 4 hacia atrás, Rojo entraría directamente en casa. Juega el 5 (45 → 50) para ponerte justo detrás de Rojo. ¡Así bloqueas el −4! El 2 no sirve: en la casilla 47 no estás entre Rojo y su casa.',
-      it: "Rosso è sulla casella 51, tre caselle prima della sua casella di partenza. Con il 4 all'indietro, Rosso entrerebbe direttamente nella casa. Gioca il 5 (45 → 50) per metterti subito dietro Rosso. Così blocchi il −4! Il 2 non aiuta: sulla casella 47 non sei tra Rosso e la sua casa.",
-      hi: 'लाल खाना 51 पर है, अपने स्टार्ट खाने से तीन खाने पहले। 4 पीछे से लाल सीधे घर में चला जाता। लाल के ठीक पीछे आने के लिए 5 खेलें (45 → 50)। इस तरह आप −4 को रोक देते हैं! 2 मदद नहीं करता: खाना 47 पर आप लाल और उसके घर के बीच नहीं हैं।',
-      sv: 'Röd står på ruta 51, tre rutor före sin startruta. Med 4:an bakåt skulle Röd gå direkt in i hemmet. Spela 5:an (45 → 50) för att ställa dig precis bakom Röd. Så blockerar du −4! 2:an hjälper inte: På ruta 47 står du inte mellan Röd och dess hem.',
-      fi: 'Punainen on ruudussa 51, kolme ruutua ennen aloitusruutuaan. 4:llä taaksepäin Punainen pääsisi suoraan kotiin. Pelaa 5 (45 → 50) asettuaksesi heti Punaisen taakse. Näin estät −4:n! 2 ei auta: ruudussa 47 et ole Punaisen ja sen kodin välissä.',
-      nb: 'Rød står på felt 51, tre felt før startfeltet sitt. Med 4-eren bakover ville Rød gått rett inn i hjemmet. Spill 5-eren (45 → 50) for å stille deg rett bak Rød. Slik blokkerer du −4! 2-eren hjelper ikke: På felt 47 står du ikke mellom Rød og hjemmet.',
-      da: "Rød står på felt 51, tre felter før sit startfelt. Med 4'eren baglæns ville Rød gå direkte ind i hjemmet. Spil 5'eren (45 → 50) for at stille dig lige bag Rød. Så blokerer du −4! 2'eren hjælper ikke: På felt 47 står du ikke mellem Rød og dens hjem.",
-      tr: "Kırmızı 51. alanda, çıkış alanından üç alan önce. 4 geri ile Kırmızı doğrudan eve girerdi. Kırmızının hemen arkasına geçmek için 5'i oyna (45 → 50). Böylece −4'ü engellersin! 2 işe yaramaz: 47. alanda Kırmızı ile evi arasında değilsin.",
-      pt: 'O Vermelho está no espaço 51, três espaços antes do espaço de saída dele. Com o 4 para trás, o Vermelho entraria direto na casa. Jogue o 5 (45 → 50) para ficar logo atrás do Vermelho. Assim você bloqueia o -4! O 2 não ajuda: no espaço 47 você não fica entre o Vermelho e a casa dele.',
-    },
-  },
   s_g12a: {
     aufgabe: {
       de: 'Es wird getauscht. Wer eine 1 oder 13 hat, kann raus. Das siehst du an seinen verdeckten Karten: Die oberste zeigt dann oben eine 13 und unten eine 1, egal ob er eine 1 oder eine 13 hat. Wie viele Spieler können raus?',
