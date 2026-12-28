@@ -301,7 +301,7 @@ export class RolloutSuche implements AiInterface {
         if (haende[empfaenger].length) haende[empfaenger][weg] = karte
         const game = spielAus(d, { haende, stapel: v.stapel })
         game.tradeFlag = false
-        game.activePlayer = (d.dealingPlayer + 1) % d.nPlayers
+        game.activePlayer = d.dealingPlayer
         game.updateCardsWithMoves()
         simuliere(game, this.e.tauschTiefe ?? 18)
         summen[i] += wertImSpiel(game)
