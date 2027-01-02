@@ -1,16 +1,16 @@
 <template>
   <div>
     <h1>Datenschutz&shy;erklärung</h1>
-    <p>Stand: November 2026</p>
+    <p>Stand: Januar 2027</p>
 
     <h2>1. Verantwortlicher</h2>
     <p>
-      Oskar Baumann
+      Lorenz Berntsen
       <br />
-      Oskar-von-Miller-Straße 7, 92224 Amberg, Deutschland
+      Fasaneriestr. 3b, 80636 München, Deutschland
       <br />
       E-Mail:
-      <a href="mailto:oskar@spieltac.de">oskar@spieltac.de</a>
+      <a href="mailto:lorenz@spieltac.de">lorenz@spieltac.de</a>
     </p>
     <p>Tac-With-Bug ist ein privat betriebenes Online-Spiel. Ein Datenschutzbeauftragter ist nicht benannt, da keine Pflicht dazu besteht.</p>
 

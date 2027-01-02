@@ -906,7 +906,7 @@
       "localesQ": "Hvordan kan jeg rette fejl i et sprog?",
       "localesA": "Alle spillere kan vedligeholde teksterne som open source. Jeg bliver meget glad, når sprogene bliver forbedret! Du skal bruge en GitHub-konto til det. Mere information finder du <a target='_blank' rel='noopener noreferrer' href='{link}'>her</a>. Ønsker du andre sprog, så skriv bare til mig.",
       "bugsQ": "Hvad kan jeg gøre, hvis jeg finder fejl?",
-      "bugsA": "Der vil opstå fejl fra tid til anden. Undskyld for det. Som regel løser det problemet at genindlæse siden. Hvis du ser en fejl flere gange, så skriv en mail til mig (oskar@spieltac.de) eller opret en GitHub-issue (https://github.com/panwauu/tac-with-bug). Beskriv fejlen så præcist som muligt, og skriv, hvilken browser du bruger."
+      "bugsA": "Der vil opstå fejl fra tid til anden. Undskyld for det. Som regel løser det problemet at genindlæse siden. Hvis du ser en fejl flere gange, så skriv en mail til mig (lorenz@spieltac.de) eller opret en GitHub-issue (https://github.com/panwauu/tac-with-bug). Beskriv fejlen så præcist som muligt, og skriv, hvilken browser du bruger."
     },
     "Game": {
       "header": "I spillet",

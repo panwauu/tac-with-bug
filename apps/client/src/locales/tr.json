@@ -906,7 +906,7 @@
       "localesQ": "Bir dildeki hataları nasıl düzeltebilirim?",
       "localesA": "Metinleri tüm oyuncular açık kaynak olarak yönetebilir. Dillerin iyileştirilmesine çok sevinirim! Bunun için bir GitHub hesabına ihtiyacın var. Daha fazla bilgiyi <a target='_blank' rel='noopener noreferrer' href='{link}'>burada</a> bulabilirsin. Başka diller istersen bana yazman yeterli.",
       "bugsQ": "Hata bulursam ne yapabilirim?",
-      "bugsA": "Zaman zaman hatalar olacaktır. Bunun için özür dilerim. Çoğu zaman sayfayı yeniden yüklemek sorunu çözer. Bir hatayı birkaç kez fark edersen bana e-posta gönder (oskar@spieltac.de) ya da bir GitHub issue'su oluştur (https://github.com/panwauu/tac-with-bug). Lütfen hatayı olabildiğince ayrıntılı anlat ve hangi tarayıcıyı kullandığını ekle."
+      "bugsA": "Zaman zaman hatalar olacaktır. Bunun için özür dilerim. Çoğu zaman sayfayı yeniden yüklemek sorunu çözer. Bir hatayı birkaç kez fark edersen bana e-posta gönder (lorenz@spieltac.de) ya da bir GitHub issue'su oluştur (https://github.com/panwauu/tac-with-bug). Lütfen hatayı olabildiğince ayrıntılı anlat ve hangi tarayıcıyı kullandığını ekle."
     },
     "Game": {
       "header": "Oyunda",
