@@ -906,7 +906,7 @@
       "localesQ": "Miten voin korjata virheitä jossain kielessä?",
       "localesA": "Kaikki pelaajat voivat ylläpitää tekstejä avoimena lähdekoodina. Ilahdun kovasti, kun kieliä parannetaan! Tarvitset siihen GitHub-tilin. Lisätietoja löydät <a target='_blank' rel='noopener noreferrer' href='{link}'>täältä</a>. Jos toivot muita kieliä, kirjoita minulle.",
       "bugsQ": "Mitä voin tehdä, jos huomaan virheitä?",
-      "bugsA": "Virheitä sattuu silloin tällöin. Pahoittelen sitä. Yleensä sivun uudelleenlataus ratkaisee ongelman. Jos huomaat virheen useamman kerran, lähetä minulle sähköpostia (oskar@spieltac.de) tai tee GitHub-issue (https://github.com/panwauu/tac-with-bug). Kuvaile virhe mahdollisimman tarkasti ja kerro, mitä selainta käytät."
+      "bugsA": "Virheitä sattuu silloin tällöin. Pahoittelen sitä. Yleensä sivun uudelleenlataus ratkaisee ongelman. Jos huomaat virheen useamman kerran, lähetä minulle sähköpostia (lorenz@spieltac.de) tai tee GitHub-issue (https://github.com/panwauu/tac-with-bug). Kuvaile virhe mahdollisimman tarkasti ja kerro, mitä selainta käytät."
     },
     "Game": {
       "header": "Pelissä",

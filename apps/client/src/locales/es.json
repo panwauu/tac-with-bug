@@ -906,7 +906,7 @@
       "localesQ": "¿Cómo puedo corregir errores en un idioma?",
       "localesA": "Todos los jugadores pueden gestionar los textos como código abierto. ¡Me alegra mucho que se mejoren los idiomas! Para ello necesitas una cuenta de GitHub. Encontrarás más información <a target='_blank' rel='noopener noreferrer' href='{link}'>aquí</a>. Si quieres otros idiomas, solo tienes que escribirme.",
       "bugsQ": "¿Qué puedo hacer si encuentro errores?",
-      "bugsA": "De vez en cuando habrá errores. Lo siento. Casi siempre recargar la página soluciona el problema. Si notas un error varias veces, escríbeme un correo (oskar@spieltac.de) o crea una issue en GitHub (https://github.com/panwauu/tac-with-bug). Describe el error con la mayor precisión posible e indica qué navegador usas."
+      "bugsA": "De vez en cuando habrá errores. Lo siento. Casi siempre recargar la página soluciona el problema. Si notas un error varias veces, escríbeme un correo (lorenz@spieltac.de) o crea una issue en GitHub (https://github.com/panwauu/tac-with-bug). Describe el error con la mayor precisión posible e indica qué navegador usas."
     },
     "Game": {
       "header": "En el juego",
